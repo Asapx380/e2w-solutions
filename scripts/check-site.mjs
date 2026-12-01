@@ -17,7 +17,7 @@ for (const [, href] of html.matchAll(/\bhref="#([^"]+)"/g)) {
 const resources = [...html.matchAll(/<(?:img|script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g)];
 for (const [, resource] of resources) {
   if (/^(?:https?:|data:|#)/i.test(resource)) continue;
-  await access(resolve(root, resource));
+  await access(resolve(root, resource.split(/[?#]/)[0]));
 }
 
 const options = [...html.matchAll(/<option(?:\s[^>]*)?>([^<]+)<\/option>/g)].map(

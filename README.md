@@ -79,7 +79,7 @@ A abertura e a recomendação de serviços são construídas em HTML e CSS. Não
 
 ## Publicação no GitHub Pages
 
-O site está publicado a partir da branch `main`, na raiz do repositório. Os próximos envios para essa branch atualizam a página automaticamente.
+O site está publicado a partir da branch `main`, na raiz do repositório. Os próximos envios para essa branch atualizam a página automaticamente. Antes de enviar alterações em CSS ou JavaScript, execute `npm run version:assets` e `npm run format`. Isso atualiza a identificação dos arquivos no HTML e evita a reutilização de estilos e scripts antigos pelo cache do navegador. Uma aba já aberta precisa ser recarregada para receber o HTML novo.
 
 Na configuração do repositório, abra **Settings → Pages**. Selecione **Deploy from a branch**, a branch `main` e a pasta `/ (root)`, e salve. O site usa caminhos relativos para funcionar também no endereço de um repositório de projeto.
 

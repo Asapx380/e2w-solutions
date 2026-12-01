@@ -1677,3 +1677,30 @@ select:focus {
     font-size: 13px;
   }
 }
+/* Contact stays visible above the page in every viewport. */
+.whatsapp-float {
+  z-index: 100;
+  min-height: 56px;
+  background: #146c43;
+  font-size: 15px;
+  padding: 15px 22px;
+  border: 1px solid #ffffff6b;
+}
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+}
+.whatsapp-float:focus-visible {
+  outline: 3px solid #9b783f;
+  outline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .whatsapp-float {
+    right: 16px;
+    left: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    min-height: 54px;
+    padding: 12px 17px;
+    font-size: 14px;
+  }
+}
