@@ -92,3 +92,7 @@ Depois de a publicação terminar, utilize o endereço HTTPS informado pelo Page
 ## Autoria
 
 Projeto da E2W Solutions, marca de Ellen e Wesley. Não há licença de reutilização dos elementos de marca ou das imagens neste repositório.
+
+### Botão do WhatsApp
+
+Símbolo vetorial: [Simple Icons — WhatsApp](https://github.com/simple-icons/simple-icons/blob/develop/icons/whatsapp.svg), com preenchimento branco sobre fundo verde `#25D366`. O botão faz duas pulsações discretas na entrada e depois permanece parado. A animação é desativada com movimento reduzido, foco ou interação.
