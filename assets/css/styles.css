@@ -1633,74 +1633,87 @@ select:focus {
   }
 }
 
-/* Direct contact is a native link: works even when JavaScript is disabled. */
+/* Compact direct-contact bubble. The label remains accessible without a tooltip. */
 .whatsapp-float {
   position: fixed;
   right: 24px;
-  bottom: max(22px, env(safe-area-inset-bottom));
-  z-index: 9;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  border-radius: 32px;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
   background: #17643e;
   color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-  box-shadow: 0 6px 22px #183b282b;
+  box-shadow: 0 5px 18px #183b2833;
   transition:
+    transform 180ms ease,
     background 180ms ease,
     box-shadow 180ms ease;
 }
 .whatsapp-float svg {
-  width: 25px;
-  height: 25px;
-  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
 }
 .whatsapp-float:hover {
   background: #114d30;
-  box-shadow: 0 8px 26px #183b283b;
+  box-shadow: 0 8px 23px #183b2844;
 }
 .whatsapp-float:active {
-  background: #0c3f26;
+  transform: scale(0.94);
+}
+.whatsapp-float:focus-visible {
+  outline: 3px solid #9b783f;
+  outline-offset: 4px;
+}
+.whatsapp-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translate(5px, -50%);
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: #292a2d;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms;
+}
+.whatsapp-float:focus-visible .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .whatsapp-float:hover {
+    transform: translateY(-3px);
+  }
+  .whatsapp-float:hover .whatsapp-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+  }
 }
 .footer {
   padding-bottom: 76px;
 }
 @media (max-width: 800px) {
   .whatsapp-float {
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    padding: 12px 17px;
-    font-size: 13px;
+    width: 54px;
+    height: 54px;
+    right: 18px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
-}
-/* Contact stays visible above the page in every viewport. */
-.whatsapp-float {
-  z-index: 100;
-  min-height: 56px;
-  background: #146c43;
-  font-size: 15px;
-  padding: 15px 22px;
-  border: 1px solid #ffffff6b;
-}
-.whatsapp-float svg {
-  width: 28px;
-  height: 28px;
-}
-.whatsapp-float:focus-visible {
-  outline: 3px solid #9b783f;
-  outline-offset: 4px;
-}
-@media (max-width: 800px) {
-  .whatsapp-float {
-    right: 16px;
-    left: auto;
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    min-height: 54px;
-    padding: 12px 17px;
-    font-size: 14px;
+  .whatsapp-float svg {
+    width: 29px;
+    height: 29px;
   }
 }
