@@ -12,6 +12,7 @@
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -34,9 +35,6 @@
       <section id="inicio" class="hero">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="short-line"></span> SITES E PERFIL DA EMPRESA NO GOOGLE
-            </p>
             <h1>Um site profissional.<br />Seu perfil no Google<br /><em>bem cuidado.</em></h1>
             <p class="lead">
               Criamos sites e organizamos o Perfil da Empresa no Google para pequenos negócios.
@@ -51,20 +49,122 @@
               <span>✓ Atendimento on-line</span><span>✓ Proposta sob medida</span>
             </div>
           </div>
-          <figure class="hero-photo">
-            <img
-              src="assets/images/ambiente-conceitual.jpg"
-              alt="Composição visual da E2W com um site em um notebook e materiais da marca em tons neutros"
-              width="2400"
-              height="1792"
-              fetchpriority="high"
-            />
-            <div class="photo-label">
-              <span class="label-mark" aria-hidden="true">↗</span>
-              <p>Seu negócio na internet.<br /><strong>Do Google ao seu próprio site.</strong></p>
+          <div class="showcase" aria-label="Demonstração de presença digital">
+            <div class="showcase-toolbar">
+              <span class="showcase-label">Veja como as soluções se conectam</span>
+              <div class="preview-tabs" role="tablist" aria-label="Escolha uma demonstração">
+                <button
+                  id="tab-site"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="preview-site"
+                  data-preview="site"
+                >
+                  Site
+                </button>
+                <button
+                  id="tab-google"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="preview-google"
+                  tabindex="-1"
+                  data-preview="google"
+                >
+                  No Google
+                </button>
+              </div>
             </div>
-            <figcaption>Imagem conceitual da marca.</figcaption>
-          </figure>
+            <div class="preview-stage">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span
+                ><span>Seu negócio, bem apresentado</span
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3M6 10h12v11H6z" />
+                </svg>
+              </div>
+              <section
+                class="preview-panel website-preview"
+                id="preview-site"
+                role="tabpanel"
+                aria-labelledby="tab-site"
+                tabindex="0"
+              >
+                <div class="sample-nav">
+                  <span class="sample-brand">Seu negócio<span>.</span></span
+                  ><span>Serviços · Sobre · Contato</span>
+                </div>
+                <div class="sample-content">
+                  <p class="sample-intro">FEITO POR VOCÊ. ENCONTRADO POR QUEM PRECISA.</p>
+                  <h2>O seu trabalho<br />merece uma<br /><em>boa apresentação.</em></h2>
+                  <p>
+                    Uma página que conta sua história, apresenta seus serviços e abre a próxima
+                    conversa.
+                  </p>
+                  <a class="sample-contact" href="#contato" data-service="Criação de site"
+                    >Quero um site assim</a
+                  >
+                </div>
+                <div class="sample-footer">
+                  <span>Seu estilo. Sua identidade.</span><span>Celular e computador</span>
+                </div>
+              </section>
+              <section
+                class="preview-panel google-preview"
+                id="preview-google"
+                role="tabpanel"
+                aria-labelledby="tab-google"
+                tabindex="0"
+                hidden
+              >
+                <div class="sample-search">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    aria-hidden="true"
+                  >
+                    <circle cx="10" cy="10" r="6" />
+                    <path d="m15 15 6 6" /></svg
+                  ><span>O que seu cliente procura?</span>
+                </div>
+                <div class="sample-profile">
+                  <div class="profile-monogram" aria-hidden="true">S<span>.</span></div>
+                  <div>
+                    <h2>Seu negócio</h2>
+                    <p>Seus serviços · Sua região</p>
+                  </div>
+                </div>
+                <dl class="sample-details">
+                  <div>
+                    <dt>Serviços</dt>
+                    <dd>O que você faz, explicado com clareza</dd>
+                  </div>
+                  <div>
+                    <dt>Horários</dt>
+                    <dd>Informações atualizadas para o cliente</dd>
+                  </div>
+                  <div>
+                    <dt>Contato</dt>
+                    <dd>Um caminho simples para falar com você</dd>
+                  </div>
+                </dl>
+                <a
+                  class="sample-contact"
+                  href="#contato"
+                  data-service="Configuração do perfil no Google"
+                  >Quero cuidar do meu perfil</a
+                >
+                <p class="sample-eligibility">Para empresas que atendem aos critérios do Google.</p>
+              </section>
+            </div>
+            <div class="showcase-caption">
+              <span class="caption-line" aria-hidden="true"></span>
+              <p>Demonstração ilustrativa. Cada projeto tem a identidade do seu negócio.</p>
+            </div>
+          </div>
         </div>
       </section>
       <div class="specialties">
@@ -77,7 +177,6 @@
       <section id="servicos" class="wrap section-space">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">SOLUÇÕES PARA O SEU NEGÓCIO</p>
             <h2>O que sua empresa<br />precisa hoje?</h2>
           </div>
           <p>
@@ -88,10 +187,18 @@
         <div class="service-grid">
           <article class="service">
             <div class="service-top">
-              <span class="service-icon" aria-hidden="true">◎</span
-              ><span class="service-number">01</span>
+              <svg
+                class="service-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
             </div>
-            <p class="eyebrow">ORGANIZE SUA BASE</p>
             <h3>Seu negócio <br />no Google</h3>
             <p>
               Informações claras e consistentes para quem procura seus produtos ou serviços na Busca
@@ -110,10 +217,17 @@
           </article>
           <article class="service featured">
             <div class="service-top">
-              <span class="service-icon" aria-hidden="true">↗</span
-              ><span class="service-number">02</span>
+              <svg
+                class="service-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <path d="M3 12a9 9 0 0 1 15-6l3 3M21 3v6h-6M21 12a9 9 0 0 1-15 6l-3-3M3 21v-6h6" />
+              </svg>
             </div>
-            <p class="eyebrow">ACOMPANHAMENTO MENSAL</p>
             <h3>Gestão do perfil <br />no Google</h3>
             <p>
               Uma rotina de cuidado para manter seu perfil atualizado e acompanhar os próximos
@@ -132,10 +246,18 @@
           </article>
           <article class="service">
             <div class="service-top">
-              <span class="service-icon" aria-hidden="true">▤</span
-              ><span class="service-number">03</span>
+              <svg
+                class="service-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M2 9h20M6 6.5h1M9 6.5h1M6 13h7M6 16h10" />
+              </svg>
             </div>
-            <p class="eyebrow">TENHA SEU PRÓPRIO ESPAÇO</p>
             <h3>Um site à altura <br />da sua empresa</h3>
             <p>
               Uma apresentação profissional que explica o que você faz e facilita o contato de quem
@@ -164,7 +286,6 @@
       <section class="digital-section">
         <div class="wrap digital-grid">
           <div>
-            <p class="eyebrow">GOOGLE E SITE, JUNTOS</p>
             <h2>Encontrou sua empresa.<br />E agora?</h2>
             <p>
               Quem encontra sua empresa quer saber o que você faz, se atende ao que precisa e como
@@ -192,22 +313,36 @@
               </div>
             </div>
           </div>
-          <figure class="brand-illustration">
-            <img
-              src="assets/images/presenca-digital.jpg"
-              alt="Identidade E2W Solutions com ilustrações de um site, localização e gestão digital"
-              width="2752"
-              height="1536"
-              loading="lazy"
-            />
-            <figcaption>Da apresentação ao contato: soluções que se complementam.</figcaption>
-          </figure>
+          <div class="solution-guide">
+            <h3>Qual é o seu próximo passo?</h3>
+            <p>Escolha o que mais se parece com o seu momento.</p>
+            <div class="guide-choices" role="group" aria-label="Momento do seu negócio">
+              <button type="button" aria-pressed="true" data-need="site">
+                Ainda não tenho um site
+              </button>
+              <button type="button" aria-pressed="false" data-need="google">
+                Preciso organizar meu perfil no Google
+              </button>
+              <button type="button" aria-pressed="false" data-need="complete">
+                Quero cuidar dos dois
+              </button>
+            </div>
+            <div class="guide-result" role="status" aria-live="polite" aria-atomic="true">
+              <h4 id="guide-title">Vamos apresentar a sua empresa.</h4>
+              <p id="guide-description">
+                Um site reúne seus serviços, sua história e seus canais de contato. Definimos juntos
+                o conteúdo e o formato.
+              </p>
+            </div>
+            <a class="text-link" id="guide-contact" href="#contato" data-service="Criação de site"
+              >Conversar sobre esse projeto</a
+            >
+          </div>
         </div>
       </section>
       <section id="processo" class="wrap section-space">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">COMO TRABALHAMOS</p>
             <h2>Clareza do primeiro<br />contato à entrega.</h2>
           </div>
           <p>Você participa das decisões e entende<br />o que acontece em cada etapa.</p>
@@ -251,7 +386,6 @@
             <span class="about-line" aria-hidden="true"></span>
           </div>
           <div class="about-copy">
-            <p class="eyebrow">PRAZER, SOMOS A E2W</p>
             <h2>Gente que conversa<br />com o seu negócio.</h2>
             <p>
               A E2W Solutions nasce da união de Ellen e Wesley e de uma ideia: ajudar pequenos
@@ -271,7 +405,6 @@
       </section>
       <section id="duvidas" class="wrap section-space faq">
         <div>
-          <p class="eyebrow">PERGUNTAS FREQUENTES</p>
           <h2>Dúvidas sobre<br />os serviços?</h2>
           <p>Veja algumas respostas antes<br />de pedir uma proposta.</p>
         </div>
@@ -339,7 +472,6 @@
       <section id="contato" class="contact">
         <div class="wrap contact-grid">
           <div class="contact-copy">
-            <p class="eyebrow">FALE COM A E2W</p>
             <h2>O que você quer<br />melhorar na<br /><em>sua empresa?</em></h2>
             <p>
               Conte um pouco sobre a sua empresa.<br />Vamos entender o momento e conversar sobre as

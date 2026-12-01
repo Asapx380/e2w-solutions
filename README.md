@@ -15,7 +15,9 @@ HTML semântico, CSS responsivo e JavaScript nativo. O site funciona sem framewo
 ├── index.html                 # Conteúdo, metadados e estrutura da página
 ├── assets/
 │   ├── css/styles.css         # Identidade visual e regras responsivas
-│   ├── js/main.js             # Navegação e preparação do contato
+│   ├── js/
+│   │   ├── main.js            # Navegação e preparação do contato
+│   │   └── interactions.js    # Demonstração, recomendações e movimento
 │   └── images/                # Logo, favicon e imagens da marca
 ├── scripts/check-site.mjs     # Verificação de recursos e navegação interna
 ├── .editorconfig              # Convenções do editor
@@ -49,6 +51,9 @@ Use `npm run format` para aplicar o padrão de formatação.
 ## Funcionalidades
 
 - Apresentação dos serviços, etapas de trabalho e história da marca.
+- Demonstração interativa de site e perfil, com abas operadas também pelo teclado.
+- Sugestão de serviço conforme o objetivo selecionado, conectada ao formulário.
+- Animação de abertura, transições de estado e indicação da seção na navegação, sem reprodução em loop.
 - Layout para computador, tablet e celular.
 - Navegação móvel com estado acessível e fechamento por Escape.
 - Perguntas frequentes com o elemento nativo `details`.
@@ -67,7 +72,7 @@ O formulário prepara uma mensagem e abre o WhatsApp comercial. O visitante revi
 - **Cores e layout:** variáveis no início de `assets/css/styles.css`.
 - **Imagens:** `assets/images/`; mantenha os caminhos do HTML atualizados ao substituí-las.
 
-As imagens foram fornecidas para a identidade da E2W. A cena de escritório é conceitual, produzida com IA, e está identificada como tal na página. A logo recebeu tratamento de transparência. O material visual não é apresentado como fotografia de uma sede ou de uma equipe reais.
+A abertura e a recomendação de serviços são construídas em HTML e CSS. Não utilizam fotos de escritório ou ilustrações produzidas por IA. As prévias são identificadas como demonstrações e não representam resultados ou avaliações de clientes. A logo, fornecida para a identidade da E2W, recebeu tratamento de transparência.
 
 ## Publicação no GitHub Pages
 
@@ -79,7 +84,7 @@ Depois de a publicação terminar, utilize o endereço HTTPS informado pelo Page
 
 ## Verificação
 
-`npm run check` verifica a sintaxe do JavaScript, os arquivos locais referenciados, a integridade das âncoras, IDs duplicados e a correspondência entre serviços e opções do formulário. A conferência no navegador foi realizada na página publicada, em computador e em uma largura móvel de 390 px. Foram conferidos o menu móvel, seu fechamento ao navegar e a apresentação do contato. Nenhuma mensagem de WhatsApp foi enviada.
+`npm run check` verifica a sintaxe do JavaScript, os arquivos locais referenciados, a integridade das âncoras, IDs duplicados e a correspondência entre serviços e opções do formulário. A conferência no navegador foi realizada na página publicada, em computador e em uma largura móvel de 390 px. Foram conferidos o menu móvel, seu fechamento ao navegar, a apresentação do contato, a troca de abas por clique e teclado e o preenchimento do serviço escolhido no seletor de objetivos. Não houve overflow horizontal nas larguras conferidas. As animações consultam a preferência de movimento reduzido e podem ser interrompidas ao alternar entre estados. Nenhuma mensagem de WhatsApp foi enviada.
 
 ## Autoria
 
