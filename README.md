@@ -2,6 +2,8 @@
 
 Site institucional da E2W Solutions para apresentar serviços de presença digital e iniciar conversas com potenciais clientes pelo WhatsApp.
 
+**Site:** https://asapx380.github.io/e2w-solutions/
+
 ## Tecnologias
 
 HTML semântico, CSS responsivo e JavaScript nativo. O site funciona sem framework, banco de dados, etapas de compilação ou dependências em produção. O Prettier é usado somente no desenvolvimento para padronizar a formatação.
@@ -69,13 +71,15 @@ As imagens foram fornecidas para a identidade da E2W. A cena de escritório é c
 
 ## Publicação no GitHub Pages
 
+O site está publicado a partir da branch `main`, na raiz do repositório. Os próximos envios para essa branch atualizam a página automaticamente.
+
 Na configuração do repositório, abra **Settings → Pages**. Selecione **Deploy from a branch**, a branch `main` e a pasta `/ (root)`, e salve. O site usa caminhos relativos para funcionar também no endereço de um repositório de projeto.
 
 Depois de a publicação terminar, utilize o endereço HTTPS informado pelo Pages. Esse é o endereço que deve ser cadastrado como site no perfil da empresa no Google.
 
 ## Verificação
 
-`npm run check` verifica a sintaxe do JavaScript, os arquivos locais referenciados, a integridade das âncoras, IDs duplicados e a correspondência entre serviços e opções do formulário. A conferência visual em navegador complementa essas verificações.
+`npm run check` verifica a sintaxe do JavaScript, os arquivos locais referenciados, a integridade das âncoras, IDs duplicados e a correspondência entre serviços e opções do formulário. A conferência no navegador foi realizada na página publicada, em computador e em uma largura móvel de 390 px. Foram conferidos o menu móvel, seu fechamento ao navegar e a apresentação do contato. Nenhuma mensagem de WhatsApp foi enviada.
 
 ## Autoria
 
