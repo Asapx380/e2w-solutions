@@ -60,7 +60,7 @@ Use `npm run format` para aplicar o padrão de formatação.
 - Entregas dos serviços em detalhes expansíveis e perguntas frequentes com uma resposta aberta por vez.
 - Seleção do serviço a partir dos links de interesse.
 - Prévia da mensagem atualizada conforme os campos são preenchidos.
-- Atalho móvel de contato, oculto na abertura, no formulário e no rodapé.
+- Botão flutuante de WhatsApp em computador e celular, com abertura direta da conversa em nova aba.
 - Formulário com validação e mensagem codificada para o WhatsApp.
 - Link alternativo de contato caso o navegador bloqueie a abertura da nova aba.
 - Foco visível, link para pular ao conteúdo e respeito à preferência por movimento reduzido.
