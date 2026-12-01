@@ -1497,3 +1497,157 @@ svg.service-icon {
     transition: none;
   }
 }
+/* Readable service choices and a transparent contact flow. */
+.header nav {
+  font-size: 14px;
+}
+.button,
+.text-link,
+.service-link {
+  font-size: 14px;
+}
+.section-heading > p,
+.service > p:not(.eyebrow),
+.digital-grid > div > p:not(.eyebrow),
+.steps p,
+.about-copy > p:not(.eyebrow),
+.faq > div > p:not(.eyebrow),
+.faq-list details p {
+  font-size: 15px;
+}
+.service h3 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+.service-details {
+  margin: 23px 0;
+  border-block: 1px solid var(--line);
+}
+.service-details summary {
+  font-size: 14px;
+  font-weight: 500;
+  padding-block: 16px;
+}
+.service-details .check-list {
+  margin: 0 0 17px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.service-details .check-list li + li {
+  margin-top: 5px;
+}
+.service .service-note {
+  font-size: 12px !important;
+  line-height: 1.7;
+}
+.service-link {
+  line-height: 1.6;
+}
+.service-bottom,
+.benefit p,
+.footer-links {
+  font-size: 14px;
+}
+.faq-list summary {
+  font-size: 15px;
+}
+.contact-copy > p:not(.eyebrow) {
+  font-size: 16px;
+}
+.contact-form > p:first-of-type {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.contact-form label {
+  font-size: 14px;
+  margin-top: 20px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  font-size: 16px;
+  padding: 12px;
+}
+.contact-form select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23655e55' stroke-width='1.8'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+}
+.form-note {
+  font-size: 12px;
+}
+.message-review {
+  margin-top: 19px;
+  border-block: 1px solid var(--line);
+}
+.message-review summary {
+  font-size: 14px;
+  padding-block: 14px;
+  font-weight: 500;
+}
+#message-preview {
+  margin: 0 0 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 14px;
+  color: #5b554d;
+  line-height: 1.8;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  background: #fff;
+  border-color: #9d7b4e;
+}
+.mobile-contact {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .header nav {
+    gap: 18px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .header nav {
+    font-size: 15px;
+  }
+  .mobile-contact:not([hidden]) {
+    display: flex;
+    position: fixed;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 20px;
+    right: 20px;
+    z-index: 9;
+    box-shadow: 0 8px 28px #292a2d33;
+    padding: 15px 18px;
+    animation: contact-arrival 220ms ease-out;
+  }
+  .service h3 br {
+    display: none;
+  }
+  body:has(.mobile-contact:not([hidden])) {
+    padding-bottom: 76px;
+  }
+  .service-details summary {
+    padding-block: 17px;
+  }
+}
+@keyframes contact-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-contact:not([hidden]) {
+    animation: none;
+  }
+}

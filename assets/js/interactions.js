@@ -147,3 +147,21 @@ motionPreference.addEventListener('change', () => {
     element.getAnimations().forEach((animation) => animation.cancel());
   });
 });
+
+// Keep the mobile contact shortcut out of the hero, form and footer.
+const contactShortcut = document.querySelector('.mobile-contact');
+if ('IntersectionObserver' in window) {
+  const shortcutVisibility = new Map();
+  const shortcutObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => shortcutVisibility.set(entry.target, entry.isIntersecting));
+      contactShortcut.hidden = [...shortcutVisibility.values()].some(Boolean);
+    },
+    { threshold: 0 },
+  );
+  ['#inicio', '#contato', '.footer'].forEach((selector) => {
+    const section = document.querySelector(selector);
+    shortcutVisibility.set(section, true);
+    shortcutObserver.observe(section);
+  });
+}

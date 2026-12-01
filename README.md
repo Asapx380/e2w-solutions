@@ -57,7 +57,10 @@ Use `npm run format` para aplicar o padrão de formatação.
 - Layout para computador, tablet e celular.
 - Navegação móvel com estado acessível e fechamento por Escape.
 - Perguntas frequentes com o elemento nativo `details`.
+- Entregas dos serviços em detalhes expansíveis e perguntas frequentes com uma resposta aberta por vez.
 - Seleção do serviço a partir dos links de interesse.
+- Prévia da mensagem atualizada conforme os campos são preenchidos.
+- Atalho móvel de contato, oculto na abertura, no formulário e no rodapé.
 - Formulário com validação e mensagem codificada para o WhatsApp.
 - Link alternativo de contato caso o navegador bloqueie a abertura da nova aba.
 - Foco visível, link para pular ao conteúdo e respeito à preferência por movimento reduzido.
@@ -84,7 +87,7 @@ Depois de a publicação terminar, utilize o endereço HTTPS informado pelo Page
 
 ## Verificação
 
-`npm run check` verifica a sintaxe do JavaScript, os arquivos locais referenciados, a integridade das âncoras, IDs duplicados e a correspondência entre serviços e opções do formulário. A conferência no navegador foi realizada na página publicada, em computador e em uma largura móvel de 390 px. Foram conferidos o menu móvel, seu fechamento ao navegar, a apresentação do contato, a troca de abas por clique e teclado e o preenchimento do serviço escolhido no seletor de objetivos. Não houve overflow horizontal nas larguras conferidas. As animações consultam a preferência de movimento reduzido e podem ser interrompidas ao alternar entre estados. Nenhuma mensagem de WhatsApp foi enviada.
+`npm run check` verifica a sintaxe do JavaScript, os arquivos locais referenciados, a integridade das âncoras, IDs duplicados e a correspondência entre serviços e opções do formulário. A conferência no navegador foi realizada na página publicada, em computador e em uma largura móvel de 390 px. Foram conferidos o menu móvel, seu fechamento ao navegar, a apresentação do contato, a troca de abas por clique e teclado e o preenchimento do serviço escolhido no seletor de objetivos. Não houve overflow horizontal nas larguras conferidas. As animações consultam a preferência de movimento reduzido e podem ser interrompidas ao alternar entre estados. Também foram verificadas as entregas expansíveis, a abertura única das dúvidas, a validação de nome em branco, a prévia com acentos e caracteres especiais e a visibilidade contextual do contato móvel. Nenhuma mensagem de WhatsApp foi enviada.
 
 ## Autoria
 

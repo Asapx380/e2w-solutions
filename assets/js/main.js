@@ -1,11 +1,13 @@
 'use strict';
-// Accessible mobile navigation.
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navegacao');
+
 function closeMenu() {
   navigation.classList.remove('is-open');
   menuToggle.setAttribute('aria-expanded', 'false');
 }
+
 menuToggle.addEventListener('click', () => {
   const open = menuToggle.getAttribute('aria-expanded') === 'true';
   navigation.classList.toggle('is-open', !open);
@@ -26,28 +28,60 @@ document.addEventListener('click', (event) => {
 window.matchMedia('(min-width: 801px)').addEventListener('change', (event) => {
   if (event.matches) closeMenu();
 });
-// Carry the selected service into the contact form.
+
+document.querySelector('#year').textContent = String(new Date().getFullYear());
+
+const contactForm = document.querySelector('#contact-form');
+const contactStatus = document.querySelector('#form-status');
+const messagePreview = document.querySelector('#message-preview');
+const nameField = contactForm.elements.namedItem('name');
+const businessField = contactForm.elements.namedItem('business');
+const interestField = contactForm.elements.namedItem('interest');
+const contextField = contactForm.elements.namedItem('context');
+
+// Preview and destination always use the same message. Nothing is stored or sent here.
+function composeMessage() {
+  const name = nameField.value.trim() || '[seu nome]';
+  const business = businessField.value.trim() || '[sua empresa ou atividade]';
+  const lines = [
+    `Olá, E2W Solutions! Meu nome é ${name}.`,
+    `Meu negócio: ${business}.`,
+    `Tenho interesse em: ${interestField.value}.`,
+  ];
+  if (contextField.value.trim()) lines.push(`Gostaria de melhorar: ${contextField.value.trim()}`);
+  lines.push('Podemos conversar sobre uma proposta?');
+  return lines.join('\n');
+}
+
+function refreshMessage() {
+  messagePreview.textContent = composeMessage();
+  // Clear the previous link when any detail changes so it never sends stale content.
+  contactStatus.replaceChildren();
+}
+
+contactForm.addEventListener('input', refreshMessage);
+contactForm.addEventListener('change', refreshMessage);
+[nameField, businessField].forEach((input) => {
+  input.addEventListener('input', () => input.setCustomValidity(''));
+});
+
 document.querySelectorAll('[data-service]').forEach((link) => {
   link.addEventListener('click', () => {
-    document.querySelector('#interest').value = link.dataset.service;
+    interestField.value = link.dataset.service;
+    refreshMessage();
   });
 });
-document.querySelector('#year').textContent = String(new Date().getFullYear());
-// Prepare the conversation; the visitor confirms sending in WhatsApp.
-document.querySelector('#contact-form').addEventListener('submit', (event) => {
+
+contactForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const form = event.currentTarget;
-  const name = form.elements.namedItem('name');
-  const business = form.elements.namedItem('business');
-  const interest = form.elements.namedItem('interest');
-  const context = form.elements.namedItem('context');
-  name.setCustomValidity(name.value.trim() ? '' : 'Informe seu nome.');
-  business.setCustomValidity(business.value.trim() ? '' : 'Informe sua empresa ou atividade.');
-  if (!form.reportValidity()) return;
-  const message = `Olá, E2W Solutions! Meu nome é ${name.value.trim()}.\nMeu negócio: ${business.value.trim()}.\nTenho interesse em: ${interest.value}.${context.value.trim() ? `\nGostaria de melhorar: ${context.value.trim()}` : ''}\nPodemos conversar sobre uma proposta?`;
-  const url = `https://wa.me/5519997153630?text=${encodeURIComponent(message)}`;
-  const status = document.querySelector('#form-status');
-  status.replaceChildren(
+  nameField.setCustomValidity(nameField.value.trim() ? '' : 'Informe seu nome.');
+  businessField.setCustomValidity(
+    businessField.value.trim() ? '' : 'Informe sua empresa ou atividade.',
+  );
+  if (!contactForm.reportValidity()) return;
+
+  const url = `https://wa.me/5519997153630?text=${encodeURIComponent(composeMessage())}`;
+  contactStatus.replaceChildren(
     document.createTextNode('Sua mensagem está pronta. Revise e envie no WhatsApp. '),
   );
   const fallback = document.createElement('a');
@@ -55,9 +89,7 @@ document.querySelector('#contact-form').addEventListener('submit', (event) => {
   fallback.target = '_blank';
   fallback.rel = 'noopener noreferrer';
   fallback.textContent = 'Abrir ou tentar novamente.';
-  status.append(fallback);
+  contactStatus.append(fallback);
   window.open(url, '_blank', 'noopener,noreferrer');
 });
-document.querySelectorAll('#name, #business').forEach((input) => {
-  input.addEventListener('input', () => input.setCustomValidity(''));
-});
+refreshMessage();
