@@ -24,3 +24,6 @@ https://github.com/Asapx380/e2w-solutions
 
 ## Em aberto
 Preços, prazos comerciais e resultados reais de clientes ainda não foram fornecidos.
+
+## Foco atual da apresentação
+A referência principal passa a ser a presença local na Busca e no Google Maps. A oferta inclui diagnóstico, configuração do perfil, gestão mensal e criação de sites. O mapa da abertura é uma demonstração vetorial; não usa geolocalização nem representa resultados reais ou posições garantidas.

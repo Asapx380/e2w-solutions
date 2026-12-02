@@ -54,7 +54,7 @@
     "keyCharacteristics": [
       "Papel quente e grafite com detalhes champanhe.",
       "DM Sans local e hierarquia ampla.",
-      "Cartão tridimensional como assinatura.",
+      "Mapa demonstrativo e jornada Busca → Perfil → Contato.",
       "Teclado, foco visível e movimento reduzido."
     ],
     "overview": "Papel quente, grafite e detalhes em metal champanhe evoluem a identidade aprovada. A tipografia ampla e o espaço entre blocos sustentam uma presença cuidadosa; a logo real fornecida permanece a referência da marca.",
@@ -70,9 +70,9 @@
   "extensions": {
     "shadows": [
       {
-        "purpose": "Faces do cartão.",
-        "name": "business-card",
-        "value": "0 32px 40px -20px #392f2552, 0 2px 3px #332c261c"
+        "purpose": "Superfície da demonstração de busca local.",
+        "name": "maps-experience",
+        "value": "0 26px 55px -25px #3b312d35"
       },
       {
         "purpose": "Superfície do formulário.",
@@ -85,16 +85,6 @@
         "purpose": "Movimento expressivo.",
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)"
-      },
-      {
-        "purpose": "Chegada única.",
-        "name": "card-entry",
-        "value": "850ms"
-      },
-      {
-        "purpose": "Troca de face.",
-        "name": "card-flip",
-        "value": "800ms"
       },
       {
         "purpose": "Entrada do painel.",
@@ -110,6 +100,26 @@
         "purpose": "Duas pulsações finitas.",
         "name": "whatsapp",
         "value": "2.4s ease-in-out 1s 2"
+      },
+      {
+        "name": "map-pin-entry",
+        "purpose": "Chegada única do marcador.",
+        "value": "650ms"
+      },
+      {
+        "name": "map-route",
+        "purpose": "Ligação entre descoberta e perfil.",
+        "value": "900ms"
+      },
+      {
+        "name": "map-panel",
+        "purpose": "Abertura e troca do perfil demonstrativo.",
+        "value": "340ms"
+      },
+      {
+        "name": "care-content",
+        "purpose": "Troca do cuidado com o perfil.",
+        "value": "260ms"
       }
     ],
     "breakpoints": [

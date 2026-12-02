@@ -3,7 +3,6 @@
 // Presentation behavior is isolated from the contact flow in main.js.
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const easing = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
   function animateState(element, keyframes, duration = 340) {
@@ -12,60 +11,184 @@
     element.animate(keyframes, { duration, easing });
   }
 
-  // A physical business card: bounded tilt on desktop, explicit flip on every device.
-  const card = document.querySelector('#business-card');
-  const flipButton = document.querySelector('#flip-card');
-  const cardFront = card.querySelector('.card-front');
-  const cardBack = card.querySelector('.card-back');
-  let flipped = false;
-  let tiltFrame = 0;
+  // A bounded, local demonstration. No real searches, map APIs or geolocation.
+  const mapExperience = document.querySelector('.maps-experience');
+  const mapPanel = document.querySelector('#map-business-panel');
+  const mapPin = document.querySelector('#map-business-pin');
+  const mapSteps = [...document.querySelectorAll('[data-map-step]')];
+  const mapStatus = document.querySelector('.map-state-copy');
+  const profileContent = document.querySelector('.map-profile-content');
+  const contactContent = document.querySelector('.map-contact-content');
+  let mapPhase = 'search';
+  const phaseDescriptions = {
+    search: 'Uma busca local pode ser o início de uma nova conversa.',
+    profile: 'Um perfil organizado ajuda o cliente a conhecer os serviços e encontrar informações.',
+    contact: 'Da descoberta ao contato: é esse caminho que ajudamos a organizar.',
+  };
 
-  flipButton.addEventListener('click', () => {
-    flipped = !flipped;
-    card.classList.toggle('is-flipped', flipped);
-    flipButton.setAttribute('aria-pressed', String(flipped));
-    flipButton.querySelector('span').textContent = flipped ? 'Ver a frente' : 'Virar cartão';
-    cardFront.setAttribute('aria-hidden', String(flipped));
-    cardBack.setAttribute('aria-hidden', String(!flipped));
-    cardFront.inert = flipped;
-    cardBack.inert = !flipped;
-  });
-
-  const cardPlatform = document.querySelector('.card-platform');
-  cardPlatform.addEventListener('pointermove', (event) => {
-    if (reducedMotion.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
-    if (tiltFrame) cancelAnimationFrame(tiltFrame);
-    const bounds = cardPlatform.getBoundingClientRect();
-    const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
-    const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
-    tiltFrame = requestAnimationFrame(() => {
-      card.getAnimations().forEach((animation) => animation.cancel());
-      card.classList.add('is-tracking');
-      card.style.setProperty('--tilt-x', `${9 - y * 8}deg`);
-      card.style.setProperty('--tilt-y', `${-14 + x * 10}deg`);
-      card.style.setProperty('--shine', `${35 + x * 45}%`);
-      tiltFrame = 0;
-    });
-  });
-
-  function resetTilt() {
-    if (tiltFrame) cancelAnimationFrame(tiltFrame);
-    tiltFrame = 0;
-    card.classList.remove('is-tracking');
-    card.style.removeProperty('--tilt-x');
-    card.style.removeProperty('--tilt-y');
-    card.style.removeProperty('--shine');
+  function setMapPhase(next) {
+    if (next === mapPhase) return;
+    mapPhase = next;
+    mapExperience.dataset.mapPhase = next;
+    mapSteps.forEach((button) =>
+      button.setAttribute('aria-pressed', String(button.dataset.mapStep === next)),
+    );
+    const expanded = next !== 'search';
+    mapPin.setAttribute('aria-expanded', String(expanded));
+    mapPanel.hidden = !expanded;
+    profileContent.hidden = next !== 'profile';
+    contactContent.hidden = next !== 'contact';
+    mapStatus.textContent = phaseDescriptions[next];
+    if (expanded)
+      animateState(
+        mapPanel,
+        [
+          { opacity: 0.5, transform: 'translateY(12px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ],
+        340,
+      );
+    else mapPanel.getAnimations().forEach((animation) => animation.cancel());
   }
-  cardPlatform.addEventListener('pointerleave', resetTilt);
-  cardPlatform.addEventListener('pointercancel', resetTilt);
+  // Replay is opt-in, finite, cancellable and stopped when offscreen or hidden.
+  const replayButton = document.querySelector('.map-play');
+  let replayTimer = 0;
+  let replayIndex = 0;
+  function stopReplay() {
+    clearTimeout(replayTimer);
+    replayTimer = 0;
+    replayButton.setAttribute('aria-pressed', 'false');
+    replayButton.textContent = 'Ver demonstração';
+  }
+  function advanceReplay() {
+    const phases = ['search', 'profile', 'contact'];
+    if (replayIndex >= phases.length) {
+      stopReplay();
+      return;
+    }
+    setMapPhase(phases[replayIndex]);
+    replayIndex += 1;
+    replayTimer = window.setTimeout(advanceReplay, replayIndex === 1 ? 1700 : 2700);
+  }
+  replayButton.addEventListener('click', () => {
+    if (replayTimer) {
+      stopReplay();
+      return;
+    }
+    if (reducedMotion.matches) {
+      setMapPhase('profile');
+      return;
+    }
+    replayIndex = 0;
+    replayButton.textContent = 'Pausar demonstração';
+    replayButton.setAttribute('aria-pressed', 'true');
+    advanceReplay();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopReplay();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) stopReplay();
+      },
+      { threshold: 0 },
+    ).observe(mapExperience);
+  }
+  // Direct interaction always takes precedence over the optional playback.
+  mapExperience.addEventListener(
+    'click',
+    (event) => {
+      if (!event.target.closest('.map-play')) stopReplay();
+    },
+    { capture: true },
+  );
 
+  mapSteps.forEach((button) =>
+    button.addEventListener('click', () => setMapPhase(button.dataset.mapStep)),
+  );
+  mapPin.addEventListener('click', () => setMapPhase('profile'));
+  document.querySelector('.map-next').addEventListener('click', () => {
+    setMapPhase('contact');
+    contactContent.querySelector('a').focus({ preventScroll: true });
+  });
+  mapPanel.addEventListener('focusin', stopReplay);
+  document.querySelector('.map-close').addEventListener('click', () => {
+    setMapPhase('search');
+    mapPin.focus({ preventScroll: true });
+  });
+  const examples = {
+    oficina: {
+      business: 'Sua oficina',
+      category: 'Serviços automotivos · Sua região',
+      services: 'O que a sua oficina oferece.',
+    },
+    clinica: {
+      business: 'Sua clínica',
+      category: 'Serviços de saúde · Sua região',
+      services: 'Os atendimentos da sua clínica.',
+    },
+    loja: {
+      business: 'Sua loja',
+      category: 'Comércio local · Sua região',
+      services: 'Os produtos e serviços da sua loja.',
+    },
+  };
+  document.querySelector('#demo-niche').addEventListener('change', (event) => {
+    stopReplay();
+    const example = examples[event.target.value];
+    document.querySelectorAll('[data-demo-business]').forEach((label) => {
+      label.textContent = example.business;
+    });
+    document.querySelector('#demo-category').textContent = example.category;
+    document.querySelector('#demo-services').textContent = example.services;
+    setMapPhase('search');
+    mapStatus.textContent =
+      'Exemplo atualizado: ' + example.business + '. Explore as três etapas abaixo.';
+  });
   animateState(
-    card,
-    [
-      { transform: 'rotateX(17deg) rotateY(-23deg) rotateZ(-8deg) translateY(20px)' },
-      { transform: 'rotateX(9deg) rotateY(-14deg) rotateZ(-5deg) translateY(0)' },
-    ],
-    850,
+    mapPin.querySelector('svg'),
+    [{ transform: 'translateY(-10px) scale(0.96)' }, { transform: 'translateY(0) scale(1)' }],
+    650,
+  );
+
+  const profileCare = {
+    information: {
+      title: 'O cliente precisa saber como encontrar você.',
+      description:
+        'Conferimos horários, telefone, links e dados da operação. Informações completas e corretas ajudam o Google e o cliente a entender seu negócio.',
+      delivery: 'Na prática: revisão dos dados e dos caminhos de contato.',
+    },
+    services: {
+      title: 'O que você oferece precisa ficar claro.',
+      description:
+        'Revisamos categorias, descrição e serviços aplicáveis. O perfil deve representar o que sua empresa realmente faz e como atende.',
+      delivery: 'Na prática: organização da atividade e dos serviços do negócio.',
+    },
+    photos: {
+      title: 'Mostre o que o seu negócio tem de verdade.',
+      description:
+        'Orientamos a escolha de fotos e organizamos o material fornecido pela empresa. Fachada, espaço, equipe, produtos e serviços entram quando fazem parte da operação real.',
+      delivery: 'Na prática: orientação e organização de imagens, conforme o escopo.',
+    },
+    reviews: {
+      title: 'Uma avaliação também pede atenção.',
+      description:
+        'Acompanhamos avaliações e preparamos respostas para aprovação. A conversa com o cliente é tratada com cuidado e sem avaliações inventadas.',
+      delivery: 'Na prática: apoio nas respostas e no acompanhamento do perfil.',
+    },
+  };
+  const careButtons = [...document.querySelectorAll('[data-profile-care]')];
+  careButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const care = profileCare[button.dataset.profileCare];
+      careButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelector('#care-title').textContent = care.title;
+      document.querySelector('#care-description').textContent = care.description;
+      document.querySelector('#care-delivery').textContent = care.delivery;
+      animateState(document.querySelector('.care-result'), [{ opacity: 0.5 }, { opacity: 1 }], 260);
+    }),
   );
 
   // Services use the ARIA tabs pattern, including roving keyboard focus.
@@ -194,9 +317,11 @@
 
   reducedMotion.addEventListener('change', () => {
     if (!reducedMotion.matches) return;
-    resetTilt();
+    stopReplay();
     document
-      .querySelectorAll('.business-card, .service-panel, .guide-result')
+      .querySelectorAll(
+        '.map-business-panel, .map-business-pin svg, .care-result, .service-panel, .guide-result',
+      )
       .forEach((element) => {
         element.getAnimations().forEach((animation) => animation.cancel());
       });

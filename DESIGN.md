@@ -38,7 +38,7 @@ rounded:
   field: "7px"
   control: "8px"
   surface: "16px"
-  business-card: "20px"
+  maps-experience: "18px"
 spacing:
   sm: "8px"
   md: "16px"
@@ -74,12 +74,12 @@ components:
 
 Papel quente, grafite e detalhes em metal champanhe evoluem a identidade aprovada. A tipografia ampla e o espaço entre blocos sustentam uma presença cuidadosa; a logo real fornecida permanece a referência da marca.
 
-A profundidade expressiva concentra-se no cartão de visita tridimensional. As demais áreas usam planos tonais, linhas finas e controles explícitos. Fotos de escritório geradas por IA foram rejeitadas; os fundadores aparecem em uma composição tipográfica.
+A profundidade expressiva concentra-se no painel demonstrativo de busca local. As demais áreas usam planos tonais, linhas finas e controles explícitos. Fotos de escritório geradas por IA foram rejeitadas; os fundadores aparecem em uma composição tipográfica.
 
 **Key Characteristics:**
 - Papel quente e grafite com detalhes champanhe.
 - DM Sans local e hierarquia ampla.
-- Cartão tridimensional como assinatura.
+- Mapa esquemático e jornada Encontrar, Conhecer e Conversar como assinatura.
 - Teclado, foco visível e movimento reduzido.
 
 ## Colors
@@ -92,7 +92,7 @@ Metal champanhe em linhas e detalhes; metal-dark em ênfase textual e foco sobre
 
 ### Neutral
 
-Paper é o fundo principal; white registra o branco quente da identidade; surface é a superfície em uso nos serviços e formulário. Ink sustenta texto e botões; dark, fundadores e verso do cartão. Muted organiza texto secundário e line, separadores. Selected indica abas ativas. Field e placeholder pertencem aos controles.
+Paper é o fundo principal; white registra o branco quente da identidade; surface é a superfície em uso nos serviços e formulário. Ink sustenta texto e botões; dark, fundadores. Muted organiza texto secundário e line, separadores. Selected indica abas ativas. Field e placeholder pertencem aos controles.
 
 O verde whatsapp identifica exclusivamente o canal de contato. Hover do botão principal usa #4c4233 e o estado pressionado usa metal-dark; o atalho usa #1ebe5d no hover. Guia e contato usam respectivamente #eae1d4 e #ebe4da.
 
@@ -110,30 +110,30 @@ Contêiner central de até 1280px com largura `calc(100% - 96px)`. Até 1100px, 
 
 Seções principais têm respiro vertical de 120px, reduzido para 90px até 1100px e 70px até 800px. Guia e fundadores têm seus próprios respiros. A escala registra medidas recorrentes, sem impor múltiplos exatos aos ajustes ópticos existentes.
 
-Até 800px, blocos tornam-se uma coluna, abas de serviços ficam em linha com quebra permitida e a navegação vira menu explícito. Até 420px, cartão, demonstração e formulário se compactam. A partir de 1500px, a abertura ganha altura e respiro. Cabeçalho sticky; âncoras reservam 110px, ou 96px no móvel. Seletor de serviços e introdução do processo são sticky apenas no desktop. WhatsApp respeita a área segura inferior.
+Até 800px, blocos tornam-se uma coluna, abas de serviços ficam em linha com quebra permitida e a navegação vira menu explícito. Até 420px, mapa, demonstração e formulário se compactam. A partir de 1500px, a abertura ganha altura e respiro. Cabeçalho sticky; âncoras reservam 110px, ou 96px no móvel. Seletor de serviços e introdução do processo são sticky apenas no desktop. WhatsApp respeita a área segura inferior.
 
 ## Elevation & Depth
 
-Planos tonais e linhas finas formam a base. Cartão com perspectiva de 1200px, faces com verso oculto, brilho direcional e sombra de piso difusa. Evitar distribuir a mesma intensidade de profundidade por todos os blocos.
+Planos tonais e linhas finas formam a base. O mapa é um esquema SVG, sem geolocalização ou APIs externas. O painel de perfil se apresenta sobre esse mapa por transformação e opacidade, com sombra curta.
 
-- Cartão: `0 32px 40px -20px #392f2552, 0 2px 3px #332c261c`.
+- Painel de busca: `0 26px 55px -25px #3b312d35`.
 - Formulário: `0 18px 45px -30px #3d2d1a24`.
 - Botão em hover: `0 6px 15px #32271912`.
 - Cabeçalho após rolagem: `0 6px 20px #2d251e06`.
 - Miniatura de site: `0 8px 15px #362a1e0b`.
 - WhatsApp: `0 5px 18px #183b2833`.
 
-Easing expressivo `cubic-bezier(0.16, 1, 0.3, 1)`; estados simples de 180–200ms. Movimento reduzido cancela animações, torna transições praticamente imediatas e remove tilt, preservando todos os estados funcionais.
+Easing expressivo `cubic-bezier(0.16, 1, 0.3, 1)`; estados simples de 180–200ms. Movimento reduzido cancela animações, torna transições praticamente imediatas e remove deslocamentos espaciais, preservando todos os estados funcionais.
 
 ## Shapes
 
-Controles suavemente arredondados, campos ligeiramente menores e superfícies maiores, conforme tokens. Cartão com raio próprio; abas móveis de 10px, miniaturas de 4–5px. WhatsApp e indicadores são circulares. Separadores de 1px estruturam conteúdo sem caixas pesadas.
+Controles suavemente arredondados, campos ligeiramente menores e superfícies maiores, conforme tokens. Painel de busca com raio de 18px; abas móveis de 10px, miniaturas de 4–5px. WhatsApp e indicadores são circulares. Separadores de 1px estruturam conteúdo sem caixas pesadas.
 
 ## Components
 
 ### Buttons and links
 
-Botão principal com altura mínima de 54px e variação pequena de 46px. Hover muda tom e adiciona sombra. Links discretos usam peso 600 e sublinhado champanhe que encurta no hover. Foco geral de 2px em metal-dark, afastado 6px; links nos fundadores e verso do cartão usam focus-light.
+Botão principal com altura mínima de 54px e variação pequena de 46px. Hover muda tom e adiciona sombra. Links discretos usam peso 600 e sublinhado champanhe que encurta no hover. Foco geral de 2px em metal-dark, afastado 6px; links nos fundadores usam focus-light.
 
 ### Navigation
 
@@ -141,7 +141,7 @@ Cabeçalho claro com logo real; após 24px de rolagem, linha e sombra. Sublinhad
 
 ### Business card
 
-CSS3D, largura máxima de 500px e proporção 1.65. Frente em gradiente quente com logo real; verso grafite. Chegada única de 850ms; flip de 800ms por botão de toque/teclado. Texto, `aria-pressed`, `aria-hidden` e `inert` acompanham a face. Tilt pequeno e limitado apenas por mouse em ponteiro fino; saída/cancelamento restaura repouso. Movimento reduzido remove tilt e mantém flip imediato.
+Mapa esquemático com seletor de atividade, marcador acionável, perfil e contato. Três etapas controladas por botões. Reprodução iniciada pelo visitante, finita e pausável. Interação direta ou foco no painel cancela os temporizadores. Sair da tela, ocultar a aba ou ativar movimento reduzido também cancela a reprodução. Avanço explícito para contato transfere o foco ao link. Sem loop de renderização, tilt ou imagens de terceiros.
 
 ### Service explorer and demonstrations
 
@@ -181,3 +181,9 @@ Círculo fixo com SVG, 58px no desktop e 54px no móvel. Duas pulsações de 2.4
 - Don't aplicar metal claro como texto de leitura sobre papel.
 - Don't tornar o pulso do WhatsApp infinito.
 - Don't armazenar dados do formulário ou enviar mensagens automaticamente.
+
+## Atualização da referência Google Maps
+
+Foco da abertura e dos serviços: presença na Busca, no Google Maps e no Perfil da Empresa (antigo Google Meu Negócio). Google é a primeira aba; Diagnóstico é a quarta oferta. A seção de visibilidade oferece quatro controles: Informações, Serviços, Fotos, Avaliações. Os exemplos são identificados como ilustrativos e não representam ranking, rota geográfica real, cliente ou resultado garantido. O link para orientações oficiais fica disponível nessa seção.
+
+Movimento do mapa: entrada do marcador em 650ms, rota em 900ms, painel em 340ms e conteúdo de cuidados em 260ms. Reprodução opcional leva uma vez da busca ao contato, com botão de pausa e cancelamento de ciclo de vida. A preferência por movimento reduzido remove os deslocamentos e troca os estados imediatamente.
