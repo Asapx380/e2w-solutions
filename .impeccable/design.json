@@ -139,6 +139,15 @@
         "value": "1500px",
         "name": "wide"
       }
-    ]
+    ],
+    "cartography": {
+      "pin": "#ea4335",
+      "route": "#4285f4",
+      "water": "#b6d6ed",
+      "park": "#cce4bd",
+      "arterial": "#ffe3a1",
+      "streets": "#ffffff",
+      "purpose": "Cores limitadas ao mapa demonstrativo; controles mantêm identidade E2W."
+    }
   }
 }

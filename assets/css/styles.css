@@ -1687,7 +1687,7 @@ textarea {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #eae5db;
+  background: #ebeae6;
 }
 .local-map {
   position: absolute;
@@ -2243,4 +2243,22 @@ textarea {
     font-size: 10px;
     padding: 7px;
   }
+}
+
+/* Cartographic colors stay inside the map; the E2W frame remains champanhe. */
+.map-area-label {
+  background: #ffffffdc;
+  color: #5f676b;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.map-business-pin > span {
+  background: #fff;
+  color: #3c4043;
+}
+.map-business-pin[aria-expanded='true'] > svg {
+  filter: drop-shadow(0 3px 5px #71251e26);
+}
+.map-route {
+  filter: drop-shadow(0 1px 1px #ffffffb3);
 }

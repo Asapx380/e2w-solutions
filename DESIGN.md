@@ -16,6 +16,11 @@ colors:
   placeholder: "#716759"
   focus-light: "#dec49d"
   whatsapp: "#25d366"
+  map-pin: "#ea4335"
+  map-route: "#4285f4"
+  map-water: "#b6d6ed"
+  map-park: "#cce4bd"
+  map-arterial: "#ffe3a1"
 typography:
   display:
     fontFamily: "DM Sans, sans-serif"
@@ -187,3 +192,7 @@ Círculo fixo com SVG, 58px no desktop e 54px no móvel. Duas pulsações de 2.4
 Foco da abertura e dos serviços: presença na Busca, no Google Maps e no Perfil da Empresa (antigo Google Meu Negócio). Google é a primeira aba; Diagnóstico é a quarta oferta. A seção de visibilidade oferece quatro controles: Informações, Serviços, Fotos, Avaliações. Os exemplos são identificados como ilustrativos e não representam ranking, rota geográfica real, cliente ou resultado garantido. O link para orientações oficiais fica disponível nessa seção.
 
 Movimento do mapa: entrada do marcador em 650ms, rota em 900ms, painel em 340ms e conteúdo de cuidados em 260ms. Reprodução opcional leva uma vez da busca ao contato, com botão de pausa e cancelamento de ciclo de vida. A preferência por movimento reduzido remove os deslocamentos e troca os estados imediatamente.
+
+### Cores cartográficas
+
+Somente a cartografia usa o vocabulário de cores inspirado em mapas: marcador principal vermelho #ea4335, trajeto e ponto de origem azuis #4285f4, água #b6d6ed, parques #cce4bd, vias principais #ffe3a1 e ruas brancas sobre quadras neutras. Pequenos marcadores secundários usam laranja, verde e violeta. Moldura, abas e ações continuam champanhe/grafite da E2W. O conteúdo segue explicitamente demonstrativo, sem dados de geolocalização ou posições reais.
