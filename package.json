@@ -8,7 +8,7 @@
     "format": "prettier --write \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
     "format:check": "prettier --check \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
     "version:assets": "node scripts/version-assets.mjs",
-    "prepare:hosting": "node scripts/prepare-hosting.mjs"
+    "build": "node scripts/prepare-netlify.mjs"
   },
   "devDependencies": {
     "prettier": "3.6.2"

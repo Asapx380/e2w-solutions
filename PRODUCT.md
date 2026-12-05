@@ -2,7 +2,7 @@
 
 ## Plataforma e objetivo
 
-Site estático responsivo na hospedagem Sites. Apresenta criação de sites, diagnóstico, configuração e gestão mensal do Perfil da Empresa no Google. O visitante entende a oferta e conversa pelo WhatsApp.
+Site estático responsivo na hospedagem Netlify, no plano Free. Apresenta criação de sites, diagnóstico, configuração e gestão mensal do Perfil da Empresa no Google. O visitante entende a oferta e conversa pelo WhatsApp.
 
 ## Fatos
 
@@ -27,5 +27,5 @@ Investimento, e-mail e Instagram aguardam confirmação e ficam ocultos. Fotos r
 
 ## Endereços
 
-- https://e2w-solutions.workspace-de-5000.chatgpt.site/
+- https://e2w-solutions.netlify.app/
 - https://github.com/Asapx380/e2w-solutions

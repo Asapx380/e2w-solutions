@@ -2,7 +2,7 @@
 
 Site institucional da E2W: criação de sites, diagnóstico e gestão do Perfil da Empresa no Google para negócios qualificados.
 
-**[Visitar o site](https://e2w-solutions.workspace-de-5000.chatgpt.site/)**
+**[Visitar o site](https://e2w-solutions.netlify.app/)**
 
 ## Desenvolvimento
 
@@ -61,11 +61,9 @@ Confira 360, 768 e 1280px, teclado, movimento reduzido e JavaScript desativado. 
 
 ## Publicação e privacidade
 
-A hospedagem pública usa Sites, separada do GitHub. O desenvolvimento desta revisão está em `redesign-interativo`, com commits por etapa. O GitHub é a cópia de código e portfólio; o checkout sanitizado de publicação fica em `sites/e2w-public`, ignorado pelo Git principal.
+A hospedagem pública usa o Netlify no plano Free, com domínio `e2w-solutions.netlify.app`. A branch de produção é `redesign-interativo`. Cada envio para essa branch inicia uma publicação automática. O GitHub mantém o código e o portfólio.
 
-Publicação confirmada no Sites: https://e2w-solutions.workspace-de-5000.chatgpt.site/ .
-
-Identificador para futuras atualizações: `appgprj_6b143438db00819185fe2f8cac1edfaa`. As credenciais temporárias devem ser obtidas pela ferramenta Sites; não ficam no código. O comando `npm run prepare:hosting` prepara somente os arquivos públicos depois de abrir o checkout vinculado ao projeto.
+`netlify.toml` define o comando `node scripts/prepare-netlify.mjs` e a pasta pública `dist`. Esse script copia somente HTML, estilos, scripts do navegador, fonte e imagens; históricos privados, CRM e documentos de desenvolvimento ficam fora da hospedagem. Para gerar a pasta localmente, execute `npm run build`. O site continua sem exigir build para desenvolvimento em servidor estático.
 
 O formulário e o diagnóstico não armazenam dados nem enviam mensagens. O visitante abre o WhatsApp com o texto preparado e confirma o envio por lá. Ao abrir o link, o WhatsApp já recebe os parâmetros da URL. A página de privacidade descreve esse fluxo e o papel da hospedagem.
 

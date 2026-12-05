@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://e2w-solutions.workspace-de-5000.chatgpt.site/sitemap.xml
+Sitemap: https://e2w-solutions.netlify.app/sitemap.xml

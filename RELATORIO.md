@@ -42,4 +42,4 @@ Execute `node scripts/serve.mjs`, abra a porta 8772 e percorra os componentes. T
 
 ## Publicação
 
-Hospedagem solicitada fora do GitHub Pages: Sites, com audiência pública. Repositório Git mantido como código-fonte e portfólio. Publicação confirmada em 5 de dezembro de 2026: https://e2w-solutions.workspace-de-5000.chatgpt.site/ . Deploy confirmado pelo serviço, com audiência pública. A página hospedada abriu sem login, inicializou mapa e formulário, apresentou o WhatsApp correto e não registrou erros de JavaScript na conferência.
+Migração solicitada para um endereço gratuito sem referência ao ChatGPT: Netlify Free, em https://e2w-solutions.netlify.app/ . A configuração usa o repositório existente e a branch `redesign-interativo`, com publicação automática. `netlify.toml` e `scripts/prepare-netlify.mjs` geram uma pasta `dist` contendo apenas os arquivos públicos. Metadados, sitemap e política de privacidade acompanham a nova hospedagem.
