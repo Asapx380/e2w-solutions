@@ -850,14 +850,6 @@ textarea {
   background: #665a49;
   margin-top: 24px;
 }
-.about-wordmark .founders {
-  font-size: 15px;
-  letter-spacing: 0;
-  font-weight: 400;
-  display: block;
-  margin-top: 25px;
-  color: #bcae9b;
-}
 .about-copy h2 {
   font-size: clamp(40px, 4vw, 60px);
 }
@@ -1441,9 +1433,6 @@ textarea {
   }
   .about-copy h2 {
     font-size: 42px;
-  }
-  .about-wordmark .founders {
-    font-size: 13px;
   }
   .wordmark-line {
     margin-top: 18px;

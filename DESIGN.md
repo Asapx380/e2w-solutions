@@ -79,7 +79,7 @@ components:
 
 Papel quente, grafite e detalhes em metal champanhe evoluem a identidade aprovada. A tipografia ampla e o espaço entre blocos sustentam uma presença cuidadosa; a logo real fornecida permanece a referência da marca.
 
-A profundidade expressiva concentra-se no painel demonstrativo de busca local. As demais áreas usam planos tonais, linhas finas e controles explícitos. Fotos de escritório geradas por IA foram rejeitadas; os fundadores aparecem em uma composição tipográfica.
+A profundidade expressiva concentra-se no painel demonstrativo de busca local. As demais áreas usam planos tonais, linhas finas e controles explícitos. Fotos de escritório geradas por IA foram rejeitadas; os equipe aparecem em uma composição tipográfica.
 
 **Key Characteristics:**
 - Papel quente e grafite com detalhes champanhe.
@@ -97,7 +97,7 @@ Metal champanhe em linhas e detalhes; metal-dark em ênfase textual e foco sobre
 
 ### Neutral
 
-Paper é o fundo principal; white registra o branco quente da identidade; surface é a superfície em uso nos serviços e formulário. Ink sustenta texto e botões; dark, fundadores. Muted organiza texto secundário e line, separadores. Selected indica abas ativas. Field e placeholder pertencem aos controles.
+Paper é o fundo principal; white registra o branco quente da identidade; surface é a superfície em uso nos serviços e formulário. Ink sustenta texto e botões; dark, equipe. Muted organiza texto secundário e line, separadores. Selected indica abas ativas. Field e placeholder pertencem aos controles.
 
 O verde whatsapp identifica exclusivamente o canal de contato. Hover do botão principal usa #4c4233 e o estado pressionado usa metal-dark; o atalho usa #1ebe5d no hover. Guia e contato usam respectivamente #eae1d4 e #ebe4da.
 
@@ -113,7 +113,7 @@ Corpo de 16px e entrelinha 1.7; abertura de 18px e entrelinha 1.8, com largura m
 
 Contêiner central de até 1280px com largura `calc(100% - 96px)`. Até 1100px, margens laterais de 32px; até 800px, 20px. Abertura em colunas 1.1:1, serviços em 0.8:1.6; demais pares próximos de 1:1, com lacunas específicas à composição.
 
-Seções principais têm respiro vertical de 120px, reduzido para 90px até 1100px e 70px até 800px. Guia e fundadores têm seus próprios respiros. A escala registra medidas recorrentes, sem impor múltiplos exatos aos ajustes ópticos existentes.
+Seções principais têm respiro vertical de 120px, reduzido para 90px até 1100px e 70px até 800px. Guia e equipe têm seus próprios respiros. A escala registra medidas recorrentes, sem impor múltiplos exatos aos ajustes ópticos existentes.
 
 Até 800px, blocos tornam-se uma coluna, abas de serviços ficam em linha com quebra permitida e a navegação vira menu explícito. Até 420px, mapa, demonstração e formulário se compactam. A partir de 1500px, a abertura ganha altura e respiro. Cabeçalho sticky; âncoras reservam 110px, ou 96px no móvel. Seletor de serviços e introdução do processo são sticky apenas no desktop. WhatsApp respeita a área segura inferior.
 
@@ -138,7 +138,7 @@ Controles suavemente arredondados, campos ligeiramente menores e superfícies ma
 
 ### Buttons and links
 
-Botão principal com altura mínima de 54px e variação pequena de 46px. Hover muda tom e adiciona sombra. Links discretos usam peso 600 e sublinhado champanhe que encurta no hover. Foco geral de 2px em metal-dark, afastado 6px; links nos fundadores usam focus-light.
+Botão principal com altura mínima de 54px e variação pequena de 46px. Hover muda tom e adiciona sombra. Links discretos usam peso 600 e sublinhado champanhe que encurta no hover. Foco geral de 2px em metal-dark, afastado 6px; links nos equipe usam focus-light.
 
 ### Navigation
 
@@ -160,7 +160,7 @@ Guia com escolhas `aria-pressed`, resposta `aria-live="polite"` e opacidade de 2
 
 ### Founders and FAQ
 
-Fundadores em grafite com wordmark tipográfico e texto quente claro. FAQ com `details`/`summary` nativos agrupados por nome, divisores finos e sinal de mais que gira 45 graus ao abrir. Leitura não depende de script.
+equipe em grafite com wordmark tipográfico e texto quente claro. FAQ com `details`/`summary` nativos agrupados por nome, divisores finos e sinal de mais que gira 45 graus ao abrir. Leitura não depende de script.
 
 ### Contact form
 

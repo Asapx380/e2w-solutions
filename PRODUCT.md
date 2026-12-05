@@ -7,7 +7,7 @@ Web, site estático responsivo publicado no GitHub Pages.
 Pequenos negócios que precisam apresentar seus serviços na internet. O site explica a oferta da E2W e inicia uma conversa pelo WhatsApp.
 
 ## Fatos confirmados
-- Marca: E2W Solutions; Ellen e Wesley.
+- Marca: E2W Solutions; equipe pequena e atendimento direto.
 - Atendimento exclusivamente on-line.
 - Serviços: criação de sites, configuração e gestão mensal do Perfil da Empresa no Google para empresas qualificadas.
 - WhatsApp comercial: +55 19 99715-3630.

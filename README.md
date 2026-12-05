@@ -1,6 +1,6 @@
 # E2W Solutions
 
-Site institucional de Ellen e Wesley: criação de sites, configuração e gestão do Perfil da Empresa no Google para negócios qualificados.
+Site institucional da equipe da E2W: criação de sites, configuração e gestão do Perfil da Empresa no Google para negócios qualificados.
 
 **[Visitar o site](https://asapx380.github.io/e2w-solutions/)**
 
