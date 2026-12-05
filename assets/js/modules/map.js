@@ -1,4 +1,4 @@
-import { animateState, reducedMotion } from './motion.js?v=9664bac4a4dd';
+import { animateState, reducedMotion } from './motion.js?v=fa8d9104817b';
 export function init() {
   // A bounded, local demonstration. No real searches, map APIs or geolocation.
   const mapExperience = document.querySelector('.maps-experience');

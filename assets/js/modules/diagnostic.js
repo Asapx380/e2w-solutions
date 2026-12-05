@@ -1,5 +1,5 @@
 import { contact } from './config.js?v=d295b58c4438';
-import { animateState } from './motion.js?v=9664bac4a4dd';
+import { animateState } from './motion.js?v=fa8d9104817b';
 
 export function init() {
   const form = document.querySelector('#diagnostic-form');

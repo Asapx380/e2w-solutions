@@ -1,29 +1,31 @@
 # E2W Solutions — contexto do produto
 
-## Platform
-Web, site estático responsivo publicado no GitHub Pages.
+## Plataforma e objetivo
 
-## Público e objetivo
-Pequenos negócios que precisam apresentar seus serviços na internet. O site explica a oferta da E2W e inicia uma conversa pelo WhatsApp.
+Site estático responsivo na hospedagem Sites. Apresenta criação de sites, diagnóstico, configuração e gestão mensal do Perfil da Empresa no Google. O visitante entende a oferta e conversa pelo WhatsApp.
 
-## Fatos confirmados
-- Marca: E2W Solutions; equipe pequena e atendimento direto.
-- Atendimento exclusivamente on-line.
-- Serviços: criação de sites, configuração e gestão mensal do Perfil da Empresa no Google para empresas qualificadas.
+## Fatos
+
+- Equipe pequena, empresa em início de operação e atendimento exclusivamente on-line.
+- Público: pequenos negócios e profissionais que precisam organizar sua presença digital.
 - WhatsApp comercial: +55 19 99715-3630.
-- Empresa em início de operação. Não há números de resultados, portfólio real, depoimentos ou certificações confirmados.
-- Marca aprovada em champanhe, dourado e grafite. Logo fornecida pelo usuário.
-- O usuário rejeitou fotos de escritório geradas por IA e pediu uma apresentação marcante, com animações profissionais e interações intuitivas, inspirada no cuidado do projeto CRM.
+- Perfil no Google somente para operações elegíveis. Empresas exclusivamente on-line podem contratar um site.
+- Não há preços, resultados de clientes, depoimentos, certificações ou endereço físico confirmados.
+- Paleta aprovada: papel, grafite e metal champanhe. Logo fornecida pelo responsável.
 
-## Stack e limites
-HTML, CSS e JavaScript nativos. Preservar execução estática e publicação existente; não alterar o CRM. Não enviar mensagens automaticamente ou armazenar dados do formulário. Preferência por movimento reduzido, teclado e telas móveis precisam ser respeitados.
+## Experiência
 
-## Publicação
-https://asapx380.github.io/e2w-solutions/
-https://github.com/Asapx380/e2w-solutions
+Jornada Encontrar, Conhecer e Conversar em mapa ilustrativo, seis segmentos, quatro serviços com entregáveis, autoavaliação de seis perguntas, comparação antes/depois, guia, processo, FAQ e formulário. As respostas do diagnóstico não são verificadas no Google e não produzem notas de ranking.
 
-## Em aberto
-Preços, prazos comerciais e resultados reais de clientes ainda não foram fornecidos.
+## Limites
 
-## Foco atual da apresentação
-A referência principal passa a ser a presença local na Busca e no Google Maps. A oferta inclui diagnóstico, configuração do perfil, gestão mensal e criação de sites. O mapa da abertura é uma demonstração vetorial; não usa geolocalização nem representa resultados reais ou posições garantidas.
+HTML/CSS/JS nativos, fonte local e nenhuma dependência de produção. Sem armazenamento, envio automático, rastreamento, APIs de mapas ou geolocalização. Manter conteúdo legível sem scripts, teclado e preferência por movimento reduzido. Não alterar o projeto separado do CRM ou publicar históricos privados.
+
+## Pendências comerciais
+
+Investimento, e-mail e Instagram aguardam confirmação e ficam ocultos. Fotos reais de equipe e casos reais poderão ser incluídos quando disponíveis e autorizados; a página atual não depende deles.
+
+## Endereços
+
+- https://e2w-solutions.workspace-de-5000.chatgpt.site/
+- https://github.com/Asapx380/e2w-solutions

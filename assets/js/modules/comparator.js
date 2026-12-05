@@ -1,4 +1,4 @@
-import { animateState, reducedMotion } from './motion.js?v=9664bac4a4dd';
+import { animateState, reducedMotion } from './motion.js?v=fa8d9104817b';
 
 export function init() {
   const host = document.querySelector('#profile-comparison');

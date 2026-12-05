@@ -1,4 +1,4 @@
-import { animateState, reducedMotion } from './motion.js?v=9664bac4a4dd';
+import { animateState, reducedMotion } from './motion.js?v=fa8d9104817b';
 export function init() {
   const header = document.querySelector('.header');
   let scrollFrame = 0;
@@ -39,6 +39,9 @@ export function init() {
               { opacity: 1, transform: 'translateY(0)' },
             ],
             420,
+            entry.target.matches('.segment, .steps li')
+              ? Math.min([...entry.target.parentElement.children].indexOf(entry.target), 2) * 60
+              : 0,
           );
           observer.unobserve(entry.target);
         }),

@@ -1,101 +1,70 @@
 # E2W Solutions
 
-Site institucional da equipe da E2W: criação de sites, configuração e gestão do Perfil da Empresa no Google para negócios qualificados.
+Site institucional da E2W: criação de sites, diagnóstico e gestão do Perfil da Empresa no Google para negócios qualificados.
 
-**[Visitar o site](https://asapx380.github.io/e2w-solutions/)**
+**[Visitar o site](https://e2w-solutions.workspace-de-5000.chatgpt.site/)**
 
-## A apresentação
+## Desenvolvimento
 
-A identidade combina papel claro, grafite e metal champanhe. A abertura mostra uma demonstração de busca local e perfil, feita em HTML/CSS/SVG. O visitante escolhe um exemplo e percorre Encontrar, Conhecer e Conversar. A reprodução é opcional, tem pausa e para fora da tela. Não há fotografias de escritório ou resultados de clientes inventados.
-
-O visitante pode explorar os três serviços por abas, ver uma demonstração de layout em computador ou celular, escolher seu objetivo e preparar uma mensagem para o WhatsApp. O conteúdo explica o escopo, o processo de trabalho, a história da marca e as dúvidas mais frequentes.
-
-## Tecnologias
-
-HTML semântico, CSS e JavaScript nativos. Sem framework, banco de dados, rastreamento ou dependências de produção. A fonte DM Sans é servida pelo próprio site; a licença está em `assets/fonts/OFL.txt`. O Prettier é usado somente no desenvolvimento.
-
-## Estrutura
-
-```text
-index.html                  Conteúdo, metadados e estrutura
-assets/css/styles.css       Tokens, composição, componentes e responsividade
-assets/js/main.js           Navegação e preparação da conversa
-assets/js/interactions.js   Mapa demonstrativo, abas, cuidados do perfil e movimento
-assets/fonts/               Fonte local e licença
-assets/images/              Logo, favicon e símbolo do WhatsApp
-scripts/check-site.mjs      Recursos, âncoras, IDs e opções de serviço
-scripts/version-assets.mjs  Versões de CSS e JavaScript para atualização de cache
-PRODUCT.md                  Fatos e limites do produto
-DESIGN.md                   Direção visual e de movimento
-```
-
-## Executar
-
-Abra `index.html` mantendo a estrutura de pastas, ou use um servidor estático na raiz:
-
-```sh
-# Windows com o Python Launcher
-py -3 -m http.server 8000
-
-# Outros ambientes com Python
-python -m http.server 8000
-```
-
-Acesse `http://localhost:8000`. Nenhuma instalação de pacote é necessária para visualizar o site.
-
-Para desenvolvimento com Node.js:
+HTML, CSS e JavaScript nativos. Sem framework, rastreamento, CDN ou dependências de produção. DM Sans é local e sua licença está em `assets/fonts/OFL.txt`. Prettier é uma ferramenta de desenvolvimento.
 
 ```sh
 npm ci
-npm run check
-npm run format:check
+node scripts/serve.mjs
 ```
 
-Antes de publicar uma alteração nos arquivos de estilo ou scripts:
+Abra `http://127.0.0.1:8772`. Use um servidor estático: módulos JavaScript não funcionam por `file://`. O conteúdo e o contato direto permanecem disponíveis sem JavaScript.
+
+## Estrutura
+
+| Arquivo                           | Responsabilidade                                                      |
+| --------------------------------- | --------------------------------------------------------------------- |
+| `index.html`                      | Conteúdo completo, exemplos, formulário e dados estruturados          |
+| `privacidade.html`                | Fluxo de dados no navegador, WhatsApp e hospedagem                    |
+| `assets/css/styles.css`           | Base existente, seções comentadas e mapa                              |
+| `assets/css/enhancements.css`     | Melhoria progressiva, novos componentes, movimento e responsividade   |
+| `assets/js/main.js`               | Entrada gerada pelo versionador; inicialização independente           |
+| `assets/js/modules/config.js`     | Contatos alternativos e campo de investimento                         |
+| `assets/js/modules/navigation.js` | Menu e ano do rodapé                                                  |
+| `assets/js/modules/map.js`        | Exemplos por segmento, jornada e reprodução finita                    |
+| `assets/js/modules/tabs.js`       | Serviços, cuidados do perfil e demonstração responsiva                |
+| `assets/js/modules/reveal.js`     | Revelações, seção ativa, processo e progresso de leitura              |
+| `assets/js/modules/guide.js`      | Orientação por objetivo, conectada ao contato                         |
+| `assets/js/modules/diagnostic.js` | Seis perguntas e resumo contextual para WhatsApp                      |
+| `assets/js/modules/comparator.js` | Comparação ilustrativa com slider nativo                              |
+| `assets/js/modules/faq.js`        | Busca sem acentos e abertura suave                                    |
+| `assets/js/modules/contact.js`    | Validação, contador, prévia e link de conversa                        |
+| `assets/js/modules/motion.js`     | Animação compartilhada com cancelamento e movimento reduzido          |
+| `scripts/check-site.mjs`          | Sintaxe, conteúdo institucional, arquivos, IDs, âncoras, JSON-LD e OG |
+| `scripts/version-assets.mjs`      | Hashes dos módulos, dependências e estilos nas duas páginas           |
+
+## Editar informações comerciais
+
+Em `assets/js/modules/config.js`, preencha `investment`, `contact.email` e `contact.instagram` apenas quando confirmados. Valores vazios mantêm os espaços ocultos. O telefone comercial já está configurado. Os links diretos no HTML são alternativas independentes do JavaScript; ao mudar o telefone, atualize também esses links e o JSON-LD.
+
+Não há preços, depoimentos, clientes, avaliações ou posições inventadas. Os exemplos são demonstrativos. O Perfil da Empresa é gratuito; o serviço contratado remunera o trabalho da E2W. Empresas exclusivamente on-line não são elegíveis para esse perfil.
+
+## Verificar e versionar
 
 ```sh
 npm run format
 npm run version:assets
 npm run format
 npm run check
+npm run format:check
+git diff --check
 ```
 
-## Interações e acessibilidade
+O versionador atualiza a entrada `main.js`; edite os módulos, não o manifesto gerado. O verificador examina apenas as fontes públicas e a documentação deste site. Históricos privados e o CRM são projetos separados, ignorados pelo Git e pela auditoria de conteúdo institucional.
 
-- Mapa esquemático com três etapas, exemplos por atividade e perfil demonstrativo.
-- Reprodução opcional e finita, com pausa, cancelamento por interação, foco, aba oculta e saída da tela.
-- Configuração do perfil, gestão mensal, criação de sites e diagnóstico em quatro abas.
-- Explorador de cuidados com informações, serviços, fotos e avaliações.
-- Abas com foco móvel, teclas de direção, Home e End.
-- Demonstração responsiva controlada por botões, sem reprodução automática.
-- Escolha do objetivo conectada ao serviço no formulário.
-- Linha do processo ativada durante a leitura, sem bloquear a rolagem.
-- Menu móvel operável por teclado e fechamento com Escape.
-- Foco visível, link para pular ao conteúdo e preferência por movimento reduzido.
-- Conteúdo visível como padrão; nenhuma entrada animada oculta a apresentação se o JavaScript falhar.
+Confira 360, 768 e 1280px, teclado, movimento reduzido e JavaScript desativado. Veja o escopo e os resultados da revisão em `RELATORIO.md`.
 
-## Contato e privacidade
+## Publicação e privacidade
 
-O formulário monta a mensagem e mostra uma prévia com os mesmos dados usados no link. O visitante revisa e confirma o envio no WhatsApp. Nada é armazenado pelo site e nenhuma mensagem é enviada automaticamente.
+A hospedagem pública usa Sites, separada do GitHub. O desenvolvimento desta revisão está em `redesign-interativo`, com commits por etapa. O GitHub é a cópia de código e portfólio; o checkout sanitizado de publicação fica em `sites/e2w-public`, ignorado pelo Git principal.
 
-O botão flutuante abre diretamente o contato comercial **+55 19 99715-3630**. Faz duas pulsações discretas na entrada e depois permanece parado. A animação é desativada com movimento reduzido ou interação. O [símbolo vetorial é do Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/whatsapp.svg), com preenchimento branco sobre verde `#25D366`.
+O formulário e o diagnóstico não armazenam dados nem enviam mensagens. O visitante abre o WhatsApp com o texto preparado e confirma o envio por lá. Ao abrir o link, o WhatsApp já recebe os parâmetros da URL. A página de privacidade descreve esse fluxo e o papel da hospedagem.
 
-## Publicação
+## Identidade e autoria
 
-GitHub Pages usa a branch `main`, na raiz do repositório. Cada envio para essa branch inicia uma publicação automática. Os caminhos relativos mantêm o site compatível com o endereço do repositório.
-
-Uma aba já aberta precisa ser recarregada para receber o novo HTML. As versões de CSS e scripts evitam misturar recursos antigos com uma nova versão da página.
-
-## Verificação
-
-Os comandos verificam sintaxe dos scripts, arquivos referenciados, âncoras, IDs e serviços. A revisão em navegador inclui desktop, tela intermediária e celular, mapa, reprodução, pausa, abas, teclado, diagnóstico, seleção do serviço e prévia de contato. Não foram enviadas mensagens durante a conferência.
-
-## Autoria
-
-Projeto da E2W Solutions. Os elementos de marca não possuem autorização de reutilização concedida por este repositório. As demonstrações não representam trabalhos de clientes ou resultados reais.
-
-### Demonstração de busca local
-
-O mapa é um esquema vetorial, não um mapa real ou uma previsão de ranking. Não realiza buscas, geolocalização, carregamento de mapas externos ou pedidos a APIs. Os exemplos não têm avaliações ou resultados inventados. As informações sobre presença local são apresentadas com link para as [orientações oficiais do Google](https://support.google.com/business/answer/7091?hl=pt-BR).
-
-As transições usam transformações, opacidade e o traçado de uma rota curta. Não há motor 3D, loop de renderização contínuo ou biblioteca de animação. A reprodução só começa por ação do visitante. A revisão de fluidez cobre as interações realizadas no navegador e não representa garantia de desempenho em todos os aparelhos.
+Papel claro, grafite e champanhe. Logo fornecida pelo responsável pela E2W. O ícone do WhatsApp deriva do Simple Icons. O mapa é um esquema local sem APIs, geolocalização ou dados reais; não existe vínculo com o Google. A marca não recebe autorização de reutilização por estar neste repositório.

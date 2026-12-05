@@ -17,6 +17,9 @@
 .enhancement-only.is-ready {
   display: block;
 }
+html:not(.js) .header {
+  position: static;
+}
 button,
 .button,
 .quiet-link,
@@ -134,7 +137,9 @@ h4,
 /* Reserve the map before its module loads; no-JS keeps the complete static example. */
 .js .maps-experience:not(.map-ready) .maps-toolbar,
 .js .maps-experience:not(.map-ready) .maps-search,
-.js .maps-experience:not(.map-ready) .map-journey { display: flex; }
+.js .maps-experience:not(.map-ready) .map-journey {
+  display: flex;
+}
 .js .maps-experience:not(.map-ready) .map-window {
   height: 340px;
 }
