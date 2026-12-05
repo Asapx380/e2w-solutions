@@ -4,9 +4,9 @@
   "private": true,
   "description": "Site institucional da E2W Solutions, desenvolvido com HTML, CSS e JavaScript.",
   "scripts": {
-    "check": "node --check assets/js/main.js && node --check assets/js/interactions.js && node scripts/check-site.mjs",
-    "format": "prettier --write index.html assets/css/styles.css \"assets/js/*.js\" \"scripts/*.mjs\" README.md package.json",
-    "format:check": "prettier --check index.html assets/css/styles.css \"assets/js/*.js\" \"scripts/*.mjs\" README.md package.json",
+    "check": "node scripts/check-site.mjs",
+    "format": "prettier --write \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
+    "format:check": "prettier --check \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
     "version:assets": "node scripts/version-assets.mjs"
   },
   "devDependencies": {

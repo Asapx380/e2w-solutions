@@ -1,3 +1,4 @@
+/* 01 · Tokens e fonte local */
 @font-face {
   font-family: 'DM Sans';
   src: url('../fonts/dm-sans-variable.ttf') format('truetype');
@@ -17,6 +18,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --radius: 16px;
 }
+/* 02 · Base e acessibilidade */
 * {
   box-sizing: border-box;
 }
@@ -82,7 +84,7 @@ h4 {
 }
 h1 {
   font-size: clamp(3.3rem, 6.4vw, 6rem);
-  font-weight: 550;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 h2 {
@@ -112,6 +114,7 @@ select,
 textarea {
   -webkit-tap-highlight-color: transparent;
 }
+/* 03 · Layout */
 .wrap {
   width: min(1280px, calc(100% - 96px));
   margin-inline: auto;
@@ -119,6 +122,7 @@ textarea {
 .section-space {
   padding-block: 120px;
 }
+/* 04 · Componentes */
 .icon {
   width: 24px;
   height: 24px;
@@ -148,9 +152,6 @@ textarea {
   font-weight: 600;
   line-height: 1.5;
   min-height: 54px;
-  transition:
-    background 200ms ease,
-    box-shadow 200ms ease;
 }
 .button:hover {
   background: #4c4233;
@@ -172,9 +173,6 @@ textarea {
   background-size: 100% 1px;
   background-repeat: no-repeat;
   background-position: 0 100%;
-  transition:
-    background-size 180ms,
-    color 180ms;
 }
 .quiet-link:hover {
   color: var(--metal-dark);
@@ -191,15 +189,13 @@ textarea {
 .skip-link:focus {
   top: 12px;
 }
+/* 05 · Cabeçalho e abertura */
 .header {
   position: sticky;
   top: 0;
   z-index: 30;
   background: var(--paper);
   border-bottom: 1px solid transparent;
-  transition:
-    border-color 200ms,
-    box-shadow 200ms;
 }
 .header.is-scrolled {
   border-color: var(--line);
@@ -242,7 +238,6 @@ textarea {
   background: var(--metal-dark);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 200ms;
 }
 .header nav > a:hover:after,
 .header nav > a[aria-current='location']:after {
@@ -333,6 +328,7 @@ textarea {
   border-radius: 2px;
   background: #8c6e43;
 }
+/* 06 · Soluções e entregáveis */
 .services {
   background: #fffdf9;
 }
@@ -370,9 +366,6 @@ textarea {
   border-bottom: 1px solid var(--line);
   padding: 24px 10px;
   color: #777065;
-  transition:
-    color 180ms,
-    background 180ms;
 }
 .service-selector > button:first-child {
   border-top: 1px solid var(--line);
@@ -399,10 +392,6 @@ textarea {
   border-radius: 50%;
   opacity: 0.35;
   transform: scale(0.6);
-  transition:
-    transform 200ms,
-    opacity 200ms,
-    background 200ms;
 }
 .service-selector > button[aria-selected='true'] {
   color: var(--ink);
@@ -484,7 +473,6 @@ textarea {
   box-shadow: 0 8px 15px #362a1e0b;
   overflow: hidden;
   border-radius: 5px;
-  transition: max-width 500ms var(--ease);
 }
 .demo-website.is-mobile {
   max-width: 250px;
@@ -500,7 +488,7 @@ textarea {
 .demo-navigation > span:first-child {
   font-size: 18px;
   letter-spacing: -0.7px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .demo-navigation > span:first-child > span {
   color: var(--metal);
@@ -699,6 +687,7 @@ textarea {
   color: #6a5c49;
   margin-top: 5px;
 }
+/* 07 · Guia e processo */
 .direction-section {
   padding-block: 80px;
   background: #eae1d4;
@@ -801,7 +790,6 @@ textarea {
   right: 0;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 700ms var(--ease);
 }
 .steps li.is-visible:before {
   transform: scaleX(1);
@@ -821,6 +809,7 @@ textarea {
   margin-top: 14px;
   line-height: 1.8;
 }
+/* 08 · Marca institucional */
 .about {
   padding-block: 110px;
   background: var(--dark);
@@ -836,7 +825,7 @@ textarea {
 .about-wordmark {
   font-size: clamp(90px, 14vw, 190px);
   line-height: 1;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.06em;
   color: #f6f0e7;
   position: relative;
@@ -868,6 +857,7 @@ textarea {
   font-weight: 500;
   margin-top: 30px;
 }
+/* 09 · Dúvidas e contato */
 .faq {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -902,7 +892,6 @@ summary > span {
   font-size: 22px;
   font-weight: 400;
   color: var(--metal-dark);
-  transition: transform 200ms;
 }
 details[open] summary > span {
   transform: rotate(45deg);
@@ -988,9 +977,6 @@ textarea {
   width: 100%;
   color: var(--ink);
   caret-color: var(--metal-dark);
-  transition:
-    border-color 180ms,
-    background 180ms;
 }
 input:focus,
 select:focus,
@@ -1049,6 +1035,7 @@ textarea {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* 10 · Rodapé e atalho de contato */
 .footer {
   padding-top: 45px;
   padding-bottom: 80px;
@@ -1090,11 +1077,6 @@ textarea {
   background: #25d366;
   color: white;
   box-shadow: 0 5px 18px #183b2833;
-  animation: whatsapp-attention 2.4s ease-in-out 1s 2;
-  transition:
-    transform 180ms,
-    background 180ms,
-    box-shadow 180ms;
 }
 .whatsapp-float > img {
   width: 31px;
@@ -1128,25 +1110,11 @@ textarea {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity 180ms,
-    transform 180ms,
-    visibility 180ms;
 }
 .whatsapp-float:focus-visible .whatsapp-tooltip {
   opacity: 1;
   visibility: visible;
   transform: translate(0, -50%);
-}
-@keyframes whatsapp-attention {
-  0%,
-  42%,
-  100% {
-    transform: scale(1);
-  }
-  20% {
-    transform: scale(1.055);
-  }
 }
 @media (hover: hover) and (pointer: fine) {
   .whatsapp-float:hover {
@@ -1159,6 +1127,7 @@ textarea {
     transform: translate(0, -50%);
   }
 }
+/* 11 · Responsividade da apresentação */
 @media (min-width: 1500px) {
   .hero {
     padding-top: 85px;
@@ -1248,7 +1217,6 @@ textarea {
     position: relative;
     border-top: 1px solid currentColor;
     border-bottom: 1px solid currentColor;
-    transition: transform 200ms;
   }
   .menu-toggle[aria-expanded='true'] .menu-lines {
     transform: rotate(90deg);
@@ -1598,6 +1566,7 @@ textarea {
 .about a:focus-visible {
   outline-color: #dec49d;
 }
+/* 12 · Mapa demonstrativo e cuidados do perfil */
 /* The local-search experience is illustrative, not a live Google result. */
 .visually-hidden {
   position: absolute;
@@ -1683,7 +1652,6 @@ textarea {
   inset: 0;
   width: 100%;
   height: 100%;
-  transition: transform 700ms var(--ease);
 }
 .maps-experience[data-map-phase='profile'] .local-map {
   transform: scale(1.04) translateY(-9px);
@@ -1695,13 +1663,9 @@ textarea {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   opacity: 0;
-  transition:
-    stroke-dashoffset 900ms var(--ease),
-    opacity 200ms;
 }
 .route-start {
   opacity: 0;
-  transition: opacity 200ms;
 }
 .maps-experience:not([data-map-phase='search']) .map-route {
   stroke-dashoffset: 0;
@@ -1738,7 +1702,6 @@ textarea {
   height: 51px;
   filter: drop-shadow(0 5px 5px #392f2522);
   transform-origin: 50% 100%;
-  transition: transform 250ms var(--ease);
 }
 .map-business-pin > span {
   display: block;
@@ -1824,7 +1787,7 @@ textarea {
 }
 .map-profile-content dt {
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 600;
   color: #76582d;
 }
 .map-profile-content dd {
@@ -1841,7 +1804,6 @@ textarea {
   padding: 9px 10px;
   font-size: 12px;
   color: #634923;
-  transition: background 160ms;
 }
 .map-next:hover {
   background: #eadcc8;
@@ -1886,10 +1848,6 @@ textarea {
   border-radius: 6px;
   background: none;
   color: #74634b;
-  transition:
-    background 200ms,
-    color 200ms,
-    border-color 200ms;
 }
 .map-journey > button > span {
   display: grid;
@@ -1965,9 +1923,6 @@ textarea {
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   background: none;
-  transition:
-    color 160ms,
-    border-color 160ms;
 }
 .workbench-tabs > button[aria-pressed='true'] {
   color: #3d3020;
@@ -2218,7 +2173,6 @@ textarea {
   color: #654920;
   font-size: 11px;
   line-height: 1.4;
-  transition: background 180ms;
 }
 .map-play:hover {
   background: #e1d0b5;
