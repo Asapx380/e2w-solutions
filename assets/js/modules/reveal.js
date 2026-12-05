@@ -1,9 +1,12 @@
-import { animateState, reducedMotion } from './motion.js';
+import { animateState, reducedMotion } from './motion.js?v=9664bac4a4dd';
 export function init() {
   const header = document.querySelector('.header');
   let scrollFrame = 0;
   function updateHeader() {
     header.classList.toggle('is-scrolled', window.scrollY > 24);
+    const distance = document.documentElement.scrollHeight - innerHeight;
+    document.querySelector('.reading-progress').style.transform =
+      `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0})`;
     scrollFrame = 0;
   }
   window.addEventListener(
@@ -14,8 +17,38 @@ export function init() {
     { passive: true },
   );
   updateHeader();
+  window.addEventListener('resize', updateHeader);
 
   if ('IntersectionObserver' in window) {
+    const reveals = new IntersectionObserver(
+      (entries, observer) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          animateState(
+            entry.target,
+            [
+              {
+                opacity: 0.35,
+                transform:
+                  'translateY(' +
+                  getComputedStyle(document.documentElement)
+                    .getPropertyValue('--reveal-distance')
+                    .trim() +
+                  ')',
+              },
+              { opacity: 1, transform: 'translateY(0)' },
+            ],
+            420,
+          );
+          observer.unobserve(entry.target);
+        }),
+      { threshold: 0.12 },
+    );
+    document
+      .querySelectorAll(
+        '.segment, .section-heading, .steps li, .diagnostic-layout > div:first-child',
+      )
+      .forEach((el) => reveals.observe(el));
     const processObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -44,6 +77,4 @@ export function init() {
     );
     navLinks.forEach((link) => sectionObserver.observe(document.querySelector(link.hash)));
   }
-
-
 }

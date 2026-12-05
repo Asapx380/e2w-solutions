@@ -1,4 +1,4 @@
-import { animateState } from './motion.js';
+import { animateState } from './motion.js?v=9664bac4a4dd';
 export function init() {
   const profileCare = {
     information: {
@@ -39,6 +39,7 @@ export function init() {
     }),
   );
 
+  document.querySelector('.profile-workbench').classList.add('care-ready');
   // Services use the ARIA tabs pattern, including roving keyboard focus.
   const serviceTabs = [...document.querySelectorAll('[data-service-tab]')];
   function selectServiceTab(tab, focus = false) {
@@ -72,14 +73,31 @@ export function init() {
     });
   });
 
+  serviceTabs.forEach((tab) => {
+    const selected = tab.getAttribute('aria-selected') === 'true';
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+  });
+  document.querySelector('.service-stage').classList.add('tabs-ready');
+  document.querySelectorAll('.device-switch').forEach((el) => el.classList.add('controls-ready'));
   const deviceButtons = [...document.querySelectorAll('[data-device]')];
   deviceButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const mobile = button.dataset.device === 'mobile';
       deviceButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      document.querySelector('#responsive-demo').classList.toggle('is-mobile', mobile);
+      const demo = document.querySelector('#responsive-demo');
+      const oldRect = demo.getBoundingClientRect();
+      demo.classList.toggle('is-mobile', mobile);
+      const newRect = demo.getBoundingClientRect();
+      animateState(
+        demo,
+        [
+          {
+            transform: `translateX(${oldRect.left - newRect.left}px) scaleX(${oldRect.width / newRect.width})`,
+          },
+          { transform: 'translateX(0) scaleX(1)' },
+        ],
+        420,
+      );
     });
   });
-
-
 }

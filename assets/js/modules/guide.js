@@ -1,4 +1,4 @@
-import { animateState } from './motion.js';
+import { animateState } from './motion.js?v=9664bac4a4dd';
 export function init() {
   const suggestions = {
     site: {
@@ -36,6 +36,4 @@ export function init() {
       );
     });
   });
-
-
 }

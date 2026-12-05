@@ -1,4 +1,4 @@
-import { animateState, reducedMotion } from './motion.js';
+import { animateState, reducedMotion } from './motion.js?v=9664bac4a4dd';
 export function init() {
   // A bounded, local demonstration. No real searches, map APIs or geolocation.
   const mapExperience = document.querySelector('.maps-experience');
@@ -8,7 +8,7 @@ export function init() {
   const mapStatus = document.querySelector('.map-state-copy');
   const profileContent = document.querySelector('.map-profile-content');
   const contactContent = document.querySelector('.map-contact-content');
-  let mapPhase = 'search';
+  let mapPhase = '';
   const phaseDescriptions = {
     search: 'Uma busca local pode ser o início de uma nova conversa.',
     profile: 'Um perfil organizado ajuda o cliente a conhecer os serviços e encontrar informações.',
@@ -41,6 +41,7 @@ export function init() {
   }
   // Replay is opt-in, finite, cancellable and stopped when offscreen or hidden.
   const replayButton = document.querySelector('.map-play');
+  let autoPlayed = false;
   let replayTimer = 0;
   let replayIndex = 0;
   function stopReplay() {
@@ -80,15 +81,41 @@ export function init() {
     new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting) stopReplay();
+        else if (
+          !autoPlayed &&
+          !reducedMotion.matches &&
+          !mapExperience.contains(document.activeElement)
+        ) {
+          autoPlayed = true;
+          animateState(
+            mapPin.querySelector('svg'),
+            [
+              { transform: 'translateY(-16px)', opacity: 0 },
+              { transform: 'translateY(0)', opacity: 1 },
+            ],
+            650,
+          );
+          replayIndex = 0;
+          replayButton.textContent = 'Pausar demonstração';
+          replayButton.setAttribute('aria-pressed', 'true');
+          advanceReplay();
+        }
       },
       { threshold: 0 },
     ).observe(mapExperience);
   }
+  mapExperience.addEventListener('focusin', (event) => {
+    autoPlayed = true;
+    if (!event.target.closest('.map-play')) stopReplay();
+  });
   // Direct interaction always takes precedence over the optional playback.
   mapExperience.addEventListener(
     'click',
     (event) => {
-      if (!event.target.closest('.map-play')) stopReplay();
+      if (!event.target.closest('.map-play')) {
+        autoPlayed = true;
+        stopReplay();
+      }
     },
     { capture: true },
   );
@@ -117,6 +144,21 @@ export function init() {
       category: 'Serviços de saúde · Sua região',
       services: 'Os atendimentos da sua clínica.',
     },
+    restaurante: {
+      business: 'Seu restaurante',
+      category: 'Alimentação · Sua região',
+      services: 'Cardápio, pedidos e reservas.',
+    },
+    servico: {
+      business: 'Seu serviço',
+      category: 'Serviços locais · Sua região',
+      services: 'Sua atividade e área de atendimento.',
+    },
+    autonomo: {
+      business: 'Seu trabalho',
+      category: 'Profissional autônomo · Sua região',
+      services: 'Sua especialidade e como contratar.',
+    },
     loja: {
       business: 'Sua loja',
       category: 'Comércio local · Sua região',
@@ -128,6 +170,7 @@ export function init() {
     const example = examples[event.target.value];
     document.querySelectorAll('[data-demo-business]').forEach((label) => {
       label.textContent = example.business;
+      mapPin.setAttribute('aria-label', example.business + ': abrir perfil demonstrativo');
     });
     document.querySelector('#demo-category').textContent = example.category;
     document.querySelector('#demo-services').textContent = example.services;
@@ -135,11 +178,16 @@ export function init() {
     mapStatus.textContent =
       'Exemplo atualizado: ' + example.business + '. Explore as três etapas abaixo.';
   });
-  animateState(
-    mapPin.querySelector('svg'),
-    [{ transform: 'translateY(-10px) scale(0.96)' }, { transform: 'translateY(0) scale(1)' }],
-    650,
+  document.querySelectorAll('[data-niche]').forEach((link) =>
+    link.addEventListener('click', () => {
+      const select = document.querySelector('#demo-niche');
+      select.value = link.dataset.niche;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }),
   );
-
-
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stopReplay();
+  });
+  setMapPhase('search');
+  mapExperience.classList.add('map-ready');
 }
