@@ -63,6 +63,10 @@ Confira 360, 768 e 1280px, teclado, movimento reduzido e JavaScript desativado. 
 
 A hospedagem pública usa Sites, separada do GitHub. O desenvolvimento desta revisão está em `redesign-interativo`, com commits por etapa. O GitHub é a cópia de código e portfólio; o checkout sanitizado de publicação fica em `sites/e2w-public`, ignorado pelo Git principal.
 
+Publicação confirmada no Sites: https://e2w-solutions.workspace-de-5000.chatgpt.site/ .
+
+Identificador para futuras atualizações: `appgprj_6b143438db00819185fe2f8cac1edfaa`. As credenciais temporárias devem ser obtidas pela ferramenta Sites; não ficam no código. O comando `npm run prepare:hosting` prepara somente os arquivos públicos depois de abrir o checkout vinculado ao projeto.
+
 O formulário e o diagnóstico não armazenam dados nem enviam mensagens. O visitante abre o WhatsApp com o texto preparado e confirma o envio por lá. Ao abrir o link, o WhatsApp já recebe os parâmetros da URL. A página de privacidade descreve esse fluxo e o papel da hospedagem.
 
 ## Identidade e autoria

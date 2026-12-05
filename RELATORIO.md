@@ -42,4 +42,4 @@ Execute `node scripts/serve.mjs`, abra a porta 8772 e percorra os componentes. T
 
 ## Publicação
 
-Hospedagem solicitada fora do GitHub Pages: Sites, com audiência pública. Repositório Git mantido como código-fonte e portfólio. Endereço reservado: https://e2w-solutions.workspace-de-5000.chatgpt.site/ . A confirmação do deploy é feita pelo serviço de hospedagem.
+Hospedagem solicitada fora do GitHub Pages: Sites, com audiência pública. Repositório Git mantido como código-fonte e portfólio. Publicação confirmada em 5 de dezembro de 2026: https://e2w-solutions.workspace-de-5000.chatgpt.site/ . Deploy confirmado pelo serviço, com audiência pública. A página hospedada abriu sem login, inicializou mapa e formulário, apresentou o WhatsApp correto e não registrou erros de JavaScript na conferência.
