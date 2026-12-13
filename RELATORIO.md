@@ -1,45 +1,63 @@
-# Revisão da apresentação E2W
+# Revisão da apresentação E2W — presença
 
-## Conteúdo e organização
+## Entrega
 
-A apresentação usa linguagem institucional, sem nomes pessoais, alegações de resultados ou clientes inventados. O hero explica a oferta para pequenos negócios; benefícios, seis segmentos e entregáveis tornam o escopo visível. A equipe se apresenta sem nomes ou composição de fundadores.
+Rodada de 13/12/2026 no site institucional `e2w-solutions`. A base publicada já continha boa parte das interações solicitadas. Foram preservadas e completadas sem alterar o CRM ou publicar conversas e backups.
 
-- `index.html`: conteúdo, seis segmentos conectados ao mapa, quatro serviços, diagnóstico, comparador, FAQ, contato e metadados.
-- `assets/js/main.js` e `modules/`: inicialização independente e responsabilidades separadas; nenhum framework ou dependência de produção.
-- `assets/css/styles.css`: base e seções identificadas por comentários. `enhancements.css`: novas interações e alternativa sem scripts.
-- `assets/images/`: logo de exibição otimizada, original preservado e imagem de compartilhamento SVG/PNG de 1200 × 630.
-- `privacidade.html`, `robots.txt`, `sitemap.xml`: fluxo de dados e descoberta das páginas.
-- `scripts/`: verificação ampliada, versionamento de dependências e servidor local.
-- `README.md`, `PRODUCT.md`, `DESIGN.md`: manutenção, fatos e direção visual.
+| Arquivo                                                        | Mudança                                                                                                                                                                              |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.html`                                                   | Linguagem institucional, nome demonstrativo sem heading, progresso do diagnóstico, seis nichos incluindo salão, contato contextual, escopo explícito e espaço de projeto real oculto |
+| `assets/css/`                                                  | Textos a partir de 12px, contraste, abertura sem deslocamento, luz controlada no topo, brilho discreto no botão, contato fixo móvel e estados sem módulos                            |
+| `assets/js/modules/hero-motion.js`                             | Entrada curta, profundidade até 8px com ponteiro fino e pausa do fundo por controle, visibilidade e preferência reduzida                                                             |
+| `diagnostic.js`, `guide.js`, `map.js`, `config.js`, `tabs.js`  | Progresso e resultados qualitativos, resumo completo, WhatsApp por objetivo, salão, configuração de prova real e controles visíveis apenas quando prontos                            |
+| `assets/fonts/`, `assets/images/`                              | WOFF2 latino local, logos WebP responsivos e ícone Apple; originais e licenças preservados                                                                                           |
+| `404.html`, `privacidade.html`                                 | Página de recuperação com recursos funcionando em caminhos aninhados e identidade consistente                                                                                        |
+| `scripts/`                                                     | Servidor compatível com worktrees ocultos, 404 real, otimização reproduzível opcional, hashes formatados antes do cálculo e validações ampliadas                                     |
+| `tests/site.spec.mjs`, `playwright.config.mjs`, `package.json` | Testes de navegador reproduzíveis; ferramentas apenas de desenvolvimento                                                                                                             |
 
-## Comportamentos
+## Verificação
 
-Diagnóstico com seis respostas obrigatórias, resultado qualitativo e até três cuidados prioritários. O link do WhatsApp inclui o resumo completo; mudar uma resposta remove o resultado antigo. Não há consulta ao Google, armazenamento ou nota de ranking.
+11 testes Playwright aprovados: larguras de 360, 768 e 1280px; troca de nicho e fases do mapa; abas e formato do site; comparador; progresso e invalidação do diagnóstico; guia e serviço selecionado; validação, prévia e URL do formulário; teclado, FAQ e menu; pausa e saída da tela; movimento reduzido; falha da entrada JavaScript; privacidade e 404 aninhado.
 
-Comparador com range nativo, teclado e toque. Dois contêineres transformados revelam o perfil organizado sobre o incompleto, sem animação de largura ou recorte. Atributo acessível descreve os extremos.
+JavaScript foi **realmente desativado** em contextos separados de navegador a 360 e 1280px. Os quatro serviços ficam visíveis, o FAQ nativo abre e o WhatsApp direto continua disponível. Nenhuma mensagem foi enviada: a abertura do formulário foi interceptada no teste e a URL preparada foi validada.
 
-Menu com Escape, abas com setas/Home/End e altura reservada pelo maior painel. Mapa com reprodução única ao entrar na tela; pausa, interação, foco, saída da tela e aba oculta interrompem a sequência. Movimento reduzido desativa reprodução automática e deslocamentos animados. WhatsApp com entrada única e discreta.
+`format`, `version:assets`, `format`, `check`, `format:check`, `test`, `build` e `git diff --check` aprovados. O verificador confere nomes proibidos nas fontes públicas, sintaxe/imports, recursos/srcset/fontes, IDs/âncoras, serviços, OG 1200×630, JSON-LD, conteúdo exato do FAQ, arquivos de descoberta e hashes de cache. A publicação usa uma lista explícita de arquivos públicos em `dist/`.
 
-Formulário com erros próximos aos campos, foco no primeiro erro, contador, prévia e link de recuperação. O estado final confirma somente que a mensagem está pronta, nunca que foi enviada. A abertura permanece síncrona para evitar bloqueio de pop-up.
+## Desempenho medido
 
-## Verificação funcional e responsiva
+Lighthouse 13.8.0, Chrome de teste, perfil mobile em localhost. Antes: desempenho 98, acessibilidade 100, boas práticas 100, SEO 100; CLS 0,000288. Após os ajustes finais: **100 / 100 / 100 / 100**, **CLS 0**, LCP aproximadamente **1,35s**. São medições de laboratório desta execução, não garantias em todo aparelho ou conexão. A auditoria ainda recomenda cache, minificação e redução de bloqueio de renderização; as metas solicitadas foram atingidas sem dependências de produção.
 
-Revisão em navegador a 360, 768 e 1280px: sem rolagem horizontal nos estados conferidos. Segmento Restaurante atualiza o mapa. Diagnóstico com três respostas negativas retorna “Vale ajustar” e três cuidados. Slider responde à tecla End. Busca por “senha” retorna uma pergunta. Formulário vazio foca o nome e mostra orientação. Abas com Home, End e seta sincronizam seleção e foco.
+A fonte de uso caiu de 240.164 para 82.320 bytes. Logo anteriormente exibido em PNG: 39.613 bytes; versões WebP: 10.560 bytes (260px) e 26.026 bytes (520px). O PNG original de 536.102 bytes permanece como fonte, sem ser solicitado pela página.
 
-Os comandos `format`, `version:assets`, `check`, `format:check` e `git diff --check` compõem a verificação de fonte. O verificador bloqueia nomes pessoais nas fontes públicas, valida a imagem OG, os dados estruturados, as âncoras, os IDs e as opções de serviço. Históricos privados e o CRM não fazem parte desta publicação.
+## Movimento e revisão visual
 
-## Desempenho e limites
+Capturas e inspeção em 360/768/1280px. A transição busca → perfil teve revisão independente com disposição **ship**, limitada à região do mapa em 1000×760: pino preserva o contexto, rota e reenquadramento em 700ms, painel em 340ms. Os apontamentos automáticos de salto inicial foram avaliados como aparição intencional de conteúdo antes oculto, sem falha visível de continuidade nas amostras.
 
-Primeira medição Lighthouse mobile local: desempenho 86, acessibilidade 100, boas práticas 100 e SEO 100. A imagem da logo era muito maior que o tamanho de exibição; foi preparada uma cópia menor para reduzir a transferência. Medição após otimização e reserva dos espaços iniciais: desempenho 100, acessibilidade 100, boas práticas 100 e SEO 100; CLS 0. Movimento reduzido conferido em Chrome de teste com a preferência forçada: data-motion="reduced", mapa estático na etapa Encontrar e sem reprodução automática. A alternativa sem scripts foi conferida em navegador por uma variante local sem tags de script, com conteúdo noscript materializado: quatro serviços visíveis, WhatsApp direto e sem rolagem horizontal. O comando headless para desativar scripts não concluiu a captura; a verificação usa essa variante equivalente, sem alegar alteração da configuração do navegador. A medição local não garante os mesmos números em todos os aparelhos ou redes.
+A captura da ferramenta em movimento reduzido falhou repetidamente na espera por repouso. A alternativa foi uma sequência de capturas Playwright com a preferência nativa ativada, mesma URL, ação e região: troca direta de estado e zero animações em execução. Essa alternativa e a revisão de quadros não medem compositor, cadência de frames nem desempenho em aparelhos físicos. Pausa, repetição e saída da tela têm cobertura funcional de navegador.
 
-## Pendências do responsável
+A análise visual automática foi executada uma vez. O contraste do texto do exemplo foi corrigido. Papel/champanhe seguem o pedido explícito; o perfil dentro do mapa é conteúdo demonstrativo, não decoração de cartões. Os avisos de espaçamento foram confrontados com o layout renderizado; escalas de tamanho/cor do sistema legado não motivaram uma migração de identidade nesta rodada.
 
-Faixa de investimento, e-mail e Instagram: preencher em `assets/js/modules/config.js`; permanecem ocultos. Fotos reais da equipe e portfólio real podem ser acrescentados quando existirem; não foram substituídos por material inventado. Domínio personalizado depende de registro separado.
+## Decisões e informações pendentes
 
-## Como conferir
+A regra de animar somente transform/opacity prevalece sobre o pedido conflitante de animar altura do FAQ: a abertura continua nativa e usa opacidade, sem animação de altura. A linha do processo usa escala e o comparador máscaras transformadas. O único loop decorativo fica no fundo do topo, com pausa; não há loop JavaScript ocioso.
 
-Execute `node scripts/serve.mjs`, abra a porta 8772 e percorra os componentes. Teste sem mouse, altere a preferência de movimento do sistema e desative JavaScript no navegador: serviços, FAQ nativo e contato direto devem continuar disponíveis. Nenhuma mensagem precisa ser enviada para conferir a prévia ou os links.
+`assets/js/modules/config.js` concentra investimento, e-mail, Instagram e `realProject`. Permanecem vazios/ocultos até confirmação e autorização do material real. Não foram inventados preços, resultados, avaliações, equipe fotografada ou clientes. Domínio próprio fica fora desta entrega gratuita; o endereço continua `https://e2w-solutions.netlify.app/`.
+
+## Como reproduzir
+
+```sh
+npm ci
+npx playwright install chromium
+node scripts/serve.mjs
+# em outro terminal
+npm run check
+npm run format:check
+npm test
+npm run build
+```
+
+Para regenerar somente os derivados de imagem/fonte, instale Pillow e fonttools[woff] em ambiente Python de desenvolvimento e execute `python scripts/optimize-assets.py`. Isso não é necessário para publicar; os derivados já estão versionados.
 
 ## Publicação
 
-Migração solicitada para um endereço gratuito sem referência ao ChatGPT: Netlify Free, em https://e2w-solutions.netlify.app/ . A configuração usa o repositório existente e a branch `redesign-interativo`, com publicação automática. `netlify.toml` e `scripts/prepare-netlify.mjs` geram uma pasta `dist` contendo apenas os arquivos públicos. Metadados, sitemap e política de privacidade acompanham a nova hospedagem.
+Código preparado na branch `site-presenca`, incorporando a versão de produção e a alteração existente de `main`. Hospedagem Netlify existente, branch de produção `redesign-interativo`, comando `node scripts/prepare-netlify.mjs`, diretório público `dist`. O envio e a conferência de produção são registrados na entrega desta rodada.

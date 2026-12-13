@@ -35,7 +35,9 @@ http
       res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');
       res.end(await readFile(file));
     } catch {
-      res.writeHead(404).end('Not found');
+      res
+        .writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' })
+        .end(await readFile(resolve(root, '404.html')));
     }
   })
   .listen(8772, '127.0.0.1', () => console.log('E2W: http://127.0.0.1:8772'));

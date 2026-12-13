@@ -90,3 +90,53 @@ for (const file of ['sitemap.xml', 'robots.txt', '404.html', 'assets/images/appl
 console.log(
   'OK: sintaxe, nomes institucionais, recursos, âncoras, IDs, serviços, JSON-LD, FAQ e OG 1200×630.',
 );
+import { createHash } from 'node:crypto';
+const digest = (text) => createHash('sha256').update(text).digest('hex').slice(0, 12);
+for (const file of [
+  'index.html',
+  'privacidade.html',
+  '404.html',
+  ...(await readdir(resolve(root, 'assets/js/modules')))
+    .filter((n) => n.endsWith('.js'))
+    .map((n) => 'assets/js/modules/' + n),
+  'assets/js/main.js',
+]) {
+  const text = await read(file);
+  for (const [, path, version] of text.matchAll(/['"]([^'"\s]+)\?v=([a-f0-9]{12})['"]/g)) {
+    const local = path.startsWith('.') ? resolve(root, dirname(file), path) : resolve(root, path);
+    assert.equal(digest(await readFile(local)), version, `Cache desatualizado em ${file}: ${path}`);
+  }
+  for (const [, set] of text.matchAll(/srcset="([^"]+)"/g))
+    for (const item of set.split(',')) await access(resolve(root, item.trim().split(/\s+/)[0]));
+}
+const normalize = (text) =>
+  text
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+const questions = [...html.matchAll(/<details name="common-questions">([\s\S]*?)<\/details>/g)];
+for (const [i, question] of questions.entries()) {
+  const summary = question[1]
+    .match(/<summary>([\s\S]*?)<\/summary>/)[1]
+    .replace(/<span[\s\S]*?<\/span>/g, '');
+  assert.equal(
+    normalize(summary),
+    normalize(faq.mainEntity[i].name),
+    'FAQ: título diferente do JSON-LD',
+  );
+  const answer = question[1].match(/<p>([\s\S]*?)<\/p>/)[1];
+  assert.equal(
+    normalize(answer),
+    normalize(faq.mainEntity[i].acceptedAnswer.text),
+    'FAQ: resposta diferente do JSON-LD',
+  );
+}
+for (const file of ['assets/css/styles.css', 'assets/css/enhancements.css'])
+  for (const [, path] of (await read(file)).matchAll(/url\(['"]?([^'"\)]+)['"]?\)/g))
+    await access(resolve(root, dirname(file), path));
+assert(
+  !(await read('package.json')).includes('"dependencies"'),
+  'Mantenha o site sem dependências de produção.',
+);
+console.log('OK: hashes de cache, srcset, fontes CSS e conteúdo real do FAQ.');

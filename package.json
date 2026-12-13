@@ -5,12 +5,15 @@
   "description": "Site institucional da E2W Solutions, desenvolvido com HTML, CSS e JavaScript.",
   "scripts": {
     "check": "node scripts/check-site.mjs",
-    "format": "prettier --write \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
-    "format:check": "prettier --check \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
+    "format": "prettier --write \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" \"tests/*.mjs\" playwright.config.mjs \"docs/*.md\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
+    "format:check": "prettier --check \"*.html\" \"assets/css/*.css\" \"assets/js/**/*.js\" \"scripts/*.mjs\" \"tests/*.mjs\" playwright.config.mjs \"docs/*.md\" README.md PRODUCT.md DESIGN.md RELATORIO.md package.json",
     "version:assets": "node scripts/version-assets.mjs",
-    "build": "node scripts/prepare-netlify.mjs"
+    "build": "node scripts/prepare-netlify.mjs",
+    "test": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "lighthouse": "13.8.0",
     "prettier": "3.6.2"
   }
 }

@@ -68,3 +68,13 @@ O formulário e o diagnóstico não armazenam dados nem enviam mensagens. O visi
 ## Identidade e autoria
 
 Papel claro, grafite e champanhe. Logo fornecida pelo responsável pela E2W. O ícone do WhatsApp deriva do Simple Icons. O mapa é um esquema local sem APIs, geolocalização ou dados reais; não existe vínculo com o Google. A marca não recebe autorização de reutilização por estar neste repositório.
+
+## Complementos desta rodada
+
+- `404.html`: recuperação de caminhos inexistentes, inclusive aninhados.
+- `assets/js/modules/hero-motion.js`: movimento do fundo com pausa e entrada breve.
+- `scripts/optimize-assets.py`: regeneração opcional de WOFF2 e logos WebP; requer Pillow e fonttools[woff] apenas no ambiente de desenvolvimento.
+- `tests/site.spec.mjs`: executar `npx playwright install chromium` uma vez e `npm test` para verificar desktop, celular, teclado, ausência de JavaScript e movimento reduzido.
+- `config.js`: `realProject` fica `null` até existir projeto com autorização. Para ativar, fornecer `authorized: true`, `title`, `summary` e `url` HTTPS reais.
+
+O versionador formata os módulos antes de calcular os hashes. O `check` também compara os hashes com o conteúdo final e o FAQ estruturado com as perguntas e respostas visíveis.
