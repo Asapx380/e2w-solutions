@@ -78,6 +78,7 @@ export function init() {
     document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
   });
   document.querySelector('.service-stage').classList.add('tabs-ready');
+  document.querySelector('.service-selector').classList.add('is-ready');
   document.querySelectorAll('.device-switch').forEach((el) => el.classList.add('controls-ready'));
   const deviceButtons = [...document.querySelectorAll('[data-device]')];
   deviceButtons.forEach((button) => {

@@ -6,13 +6,13 @@ const modules = {
   contact: './modules/contact.js?v=565f2cbabc19',
   diagnostic: './modules/diagnostic.js?v=eac0de92d0f3',
   faq: './modules/faq.js?v=59f0d1f41c7a',
-  guide: './modules/guide.js?v=469cef3f1a2b',
-  'hero-motion': './modules/hero-motion.js?v=72c9c8a85320',
+  guide: './modules/guide.js?v=13bfe409046c',
+  'hero-motion': './modules/hero-motion.js?v=5c4e6c8e9c51',
   map: './modules/map.js?v=bb439f93c464',
   motion: './modules/motion.js?v=fa8d9104817b',
   navigation: './modules/navigation.js?v=65978f297686',
   reveal: './modules/reveal.js?v=62b09fcaf8ca',
-  tabs: './modules/tabs.js?v=547acb503629',
+  tabs: './modules/tabs.js?v=73ff6bf75bac',
 };
 for (const [name, url] of Object.entries(modules)) {
   import(url)

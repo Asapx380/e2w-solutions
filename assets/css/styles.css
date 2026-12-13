@@ -491,7 +491,7 @@ textarea {
   font-weight: 600;
 }
 .demo-navigation > span:first-child > span {
-  color: var(--metal);
+  color: var(--metal-dark);
 }
 .demo-navigation > span:last-child {
   font-size: 12px;

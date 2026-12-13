@@ -85,7 +85,7 @@ Corpo 16px, títulos com peso 500 e destaques com 600. Layout central de até 12
 
 ## Movimento
 
-Somente transformações e opacidade. Variáveis em enhancements.css: --motion-fast, --motion-duration, --motion-scene, --reveal-distance e --ease. Entrada única no WhatsApp. Revelações por IntersectionObserver não ocultam o conteúdo no estado inicial. Não há loops contínuos de renderização. A rota usa uma máscara SVG transformada; a linha do processo e o progresso usam escala.
+Somente transformações e opacidade. Variáveis em enhancements.css: --motion-fast, --motion-duration, --motion-scene, --reveal-distance e --ease. Entrada única no WhatsApp. Revelações por IntersectionObserver não ocultam o conteúdo no estado inicial. O único loop decorativo fica no fundo do topo; usa CSS transform/opacity e pausa por botão, fora da tela, em aba oculta e com movimento reduzido. Não há requestAnimationFrame ocioso. A rota usa uma máscara SVG transformada; a linha do processo e o progresso usam escala.
 
 O mapa reproduz uma jornada curta uma vez ao entrar na tela. Pausa, interação direta, foco no painel, aba oculta e saída da tela interrompem os temporizadores. Movimento reduzido elimina reprodução automática, deslocamentos e transições; as ações continuam disponíveis.
 
@@ -107,4 +107,4 @@ Metal escuro sustenta texto sobre papel; champanhe claro aparece como detalhe. F
 
 ## Evitar
 
-Não inventar avaliações, clientes, endereço, selo ou vínculo com o Google. Não prometer ranking. Não usar nomes pessoais na fonte pública. Não adicionar rastreamento, dependências de produção, fotografias geradas de escritório ou animação contínua.
+Não inventar avaliações, clientes, endereço, selo ou vínculo com o Google. Não prometer ranking. Não usar nomes pessoais na fonte pública. Não adicionar rastreamento, dependências de produção, fotografias geradas de escritório ou animação contínua fora do fundo controlado do topo.

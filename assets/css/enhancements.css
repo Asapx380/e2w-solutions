@@ -103,8 +103,8 @@ h4,
 .map-ready .map-next,
 .map-ready .map-close,
 .care-ready .workbench-tabs,
-.js .service-selector,
-.js .guide-choices,
+.service-selector.is-ready,
+.guide-choices.is-ready,
 .device-switch.controls-ready {
   display: flex;
 }
@@ -742,6 +742,7 @@ h4,
   display: flex;
 }
 .enhancement-fallback .maps-experience:not(.map-ready) .map-business-panel {
+  display: block;
   visibility: visible;
   opacity: 1;
   transform: none;
@@ -798,4 +799,129 @@ h4,
   .diagnostic-progress [role='progressbar'] span {
     transition: none;
   }
+}
+
+.enhancement-fallback .maps-experience:not(.map-ready) .map-window {
+  height: auto;
+}
+.enhancement-fallback .maps-experience:not(.map-ready) .local-map {
+  position: static;
+  height: 240px;
+}
+@media (max-width: 520px) {
+  .hero-footnote {
+    display: block;
+    padding-right: 42px;
+  }
+  .hero-footnote span {
+    display: block;
+    margin-top: 6px;
+  }
+}
+.hero h1 em {
+  position: relative;
+}
+.hero h1 em::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 42px;
+  height: 2px;
+  background: var(--metal);
+  opacity: 0;
+  animation: keyword-light 8s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.scene-running h1 em::after {
+  animation-play-state: running;
+}
+@keyframes keyword-light {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  12% {
+    opacity: 0.55;
+  }
+  60% {
+    opacity: 0;
+    transform: translateX(200px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 em::after {
+    animation: none;
+  }
+}
+
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.hero-atmosphere span,
+.hero-atmosphere i {
+  width: min(700px, 100vw);
+  height: 640px;
+}
+.map-play {
+  min-width: 140px;
+  justify-content: center;
+}
+.demo-phrase {
+  color: var(--metal-dark);
+}
+.hero-atmosphere i {
+  top: 140px;
+}
+
+.hero-actions .button {
+  position: relative;
+  overflow: hidden;
+}
+.hero-actions .button::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -20% auto -20% -30%;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, #fff3, transparent);
+  transform: translateX(-100%) skewX(-15deg);
+  opacity: 0;
+}
+.hero-actions .button:hover::before,
+.hero-actions .button:focus-visible::before {
+  animation: button-light 600ms var(--ease) both;
+}
+@keyframes button-light {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(650%) skewX(-15deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .button::before {
+    animation: none !important;
+  }
+}
+
+.scene-toggle[hidden] {
+  display: inline-block !important;
+  visibility: hidden;
+}
+.enhancement-fallback:not(.navigation-ready) .menu-toggle,
+.enhancement-fallback .maps-experience:not(.map-ready) .maps-search,
+.enhancement-fallback .maps-experience:not(.map-ready) .map-journey {
+  display: none;
 }

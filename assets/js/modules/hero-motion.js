@@ -51,5 +51,22 @@ export function init() {
     ],
     650,
   );
+  for (const [selector, delay] of [
+    ['.lead', 80],
+    ['.hero-actions', 140],
+  ]) {
+    setTimeout(
+      () =>
+        animateState(
+          hero.querySelector(selector),
+          [
+            { opacity: 0.65, transform: 'translateY(12px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          500,
+        ),
+      delay,
+    );
+  }
   update();
 }

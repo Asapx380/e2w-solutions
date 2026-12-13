@@ -39,4 +39,5 @@ export function init() {
       );
     });
   });
+  document.querySelector('.guide-choices').classList.add('is-ready');
 }
