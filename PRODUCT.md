@@ -1,5 +1,11 @@
 # E2W Solutions — contexto do produto
 
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
 ## Plataforma e objetivo
 
 Site estático responsivo na hospedagem Netlify, no plano Free. Apresenta criação de sites, diagnóstico, configuração e gestão mensal do Perfil da Empresa no Google. O visitante entende a oferta e conversa pelo WhatsApp.
@@ -29,3 +35,22 @@ Investimento, e-mail e Instagram aguardam confirmação e ficam ocultos. Fotos r
 
 - https://e2w-solutions.netlify.app/
 - https://github.com/Asapx380/e2w-solutions
+
+## Positioning
+
+Apresentação institucional de uma equipe em início de operação que oferece organização do Perfil da Empresa no Google e criação de sites para pequenos negócios. A proposta é tornar serviços, entregas e contato fáceis de entender; não há alegação de exclusividade ou liderança de mercado.
+
+## Operating Context
+
+Visitantes acessam pelo celular ou computador, exploram exemplos ilustrativos e preparam uma conversa no WhatsApp. A contratação depende de uma proposta com escopo, prazo e investimento. O site público e o CRM são projetos separados.
+
+## Evidence on Hand
+
+Logo fornecida pelo responsável, textos institucionais aprovados, telefone comercial confirmado, mapa demonstrativo e exemplos de organização de perfil/site. Não há casos, fotografias de equipe, depoimentos ou resultados autorizados para publicação. Demonstrações não representam clientes reais.
+
+## Product Principles
+
+- Explicar serviços e entregas com clareza, sem prometer posições no Google.
+- Preservar o controle das contas pelo cliente; acessos por convite, sem solicitar senhas ou códigos.
+- Deixar o visitante revisar e enviar a mensagem; não armazenar as respostas do formulário.
+- Manter acesso por teclado, celular, movimento reduzido e alternativas sem JavaScript.

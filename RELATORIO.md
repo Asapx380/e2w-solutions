@@ -61,3 +61,11 @@ Para regenerar somente os derivados de imagem/fonte, instale Pillow e fonttools[
 ## Publicação
 
 Código preparado na branch `site-presenca`, incorporando a versão de produção e a alteração existente de `main`. Hospedagem Netlify existente, branch de produção `redesign-interativo`, comando `node scripts/prepare-netlify.mjs`, diretório público `dist`. O envio e a conferência de produção são registrados na entrega desta rodada.
+
+## Manutenção da configuração Impeccable
+
+O contexto do produto foi migrado ao schema atual, usando somente fatos já confirmados. O registro visual foi revisto contra CSS e módulos: peso do hero, entrada única do WhatsApp, rota de 700ms, limites do ponteiro e fundo com pausa. O mapa `DESIGN.md` aponta para o registro completo em `.impeccable/design-full.md`; snippets e narrativa ficam sincronizados no sidecar.
+
+A revisão automática está configurada sem ignorar regras. O instalador oficial da versão 4.13.8 registrou os hooks no Codex local, fora dos arquivos enviados ao GitHub/Netlify. Sua execução automática depende de aprovação/recarregamento do aviso `/hooks` pelo usuário; não foi alegado disparo automático nesta sessão. Os testes de navegador continuam reproduzíveis e não dependem desses hooks.
+
+Nenhum HTML, CSS, JavaScript ou arquivo público do site foi alterado nesta manutenção. A publicação usa novamente o mesmo pacote estático; a validação local cobre regressões e o diagnóstico final é conferido separadamente. O CRM e os dados privados não foram acessados.

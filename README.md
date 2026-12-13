@@ -78,3 +78,9 @@ Papel claro, grafite e champanhe. Logo fornecida pelo responsável pela E2W. O �
 - `config.js`: `realProject` fica `null` até existir projeto com autorização. Para ativar, fornecer `authorized: true`, `title`, `summary` e `url` HTTPS reais.
 
 O versionador formata os módulos antes de calcular os hashes. O `check` também compara os hashes com o conteúdo final e o FAQ estruturado com as perguntas e respostas visíveis.
+
+## Manutenção do Impeccable
+
+`PRODUCT.md` registra os fatos confirmados no schema atual. `DESIGN.md` contém o mapa de consulta; `.impeccable/design-full.md` preserva as regras completas e `.impeccable/design.json` os exemplos e detalhes técnicos atualizados. A configuração compartilhada mantém a revisão habilitada, sem silenciar regras.
+
+Os hooks são instalados por computador, fora do repositório. No Codex, execute `npx -y impeccable@4.13.8 hooks install-codex` e aprove o aviso `/hooks` para ativá-los. A instalação não ativa a confiança automaticamente. Nesta rodada os testes e a verificação do diagnóstico foram executados manualmente.

@@ -140,3 +140,30 @@ assert(
   'Mantenha o site sem dependências de produção.',
 );
 console.log('OK: hashes de cache, srcset, fontes CSS e conteúdo real do FAQ.');
+const product = await read('PRODUCT.md');
+assert(
+  product.includes('<!-- impeccable:product-schema 1 -->'),
+  'Contexto do produto sem schema atual.',
+);
+assert(/## Platform\s+web\b/.test(product), 'Plataforma do site deve ser web.');
+const design = await read('DESIGN.md');
+if (design.includes('<!-- impeccable:design-map -->')) {
+  const full = await read('.impeccable/design-full.md');
+  assert.equal(
+    design.split('---')[1],
+    full.split('---')[1],
+    'Tokens divergentes entre mapa e registro completo.',
+  );
+  const sidecar = JSON.parse(await read('.impeccable/design.json'));
+  assert.equal(sidecar.schemaVersion, 2, 'Catálogo visual em schema antigo.');
+  assert(Number.isFinite(Date.parse(sidecar.generatedAt)), 'Data de geração inválida.');
+  for (const sentence of [
+    sidecar.narrative.overview,
+    ...sidecar.narrative.keyCharacteristics,
+    ...sidecar.narrative.dos,
+    ...sidecar.narrative.donts,
+  ])
+    assert(full.includes(sentence), 'Narrativa visual diferente do registro completo.');
+  assert(!prohibited.test(full), 'Nome pessoal no registro completo de design.');
+}
+console.log('OK: contexto do produto, mapa de design e catálogo visual consistentes.');
