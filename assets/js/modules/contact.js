@@ -1,4 +1,4 @@
-import { contact } from './config.js?v=d295b58c4438';
+import { contact } from './config.js?v=337f8734c0bd';
 
 export function init() {
   const form = document.querySelector('#contact-form');

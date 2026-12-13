@@ -1,4 +1,4 @@
-import { contact } from './config.js?v=d295b58c4438';
+import { contact } from './config.js?v=337f8734c0bd';
 import { animateState } from './motion.js?v=fa8d9104817b';
 
 export function init() {
@@ -19,11 +19,7 @@ export function init() {
     const data = new FormData(form);
     const missing = topics.map((_, i) => i).filter((i) => data.get(`q${i}`) !== 'yes');
     const title =
-      missing.length >= 4
-        ? 'Precisa de atenção'
-        : missing.length >= 2
-          ? 'Vale ajustar'
-          : 'Bom começo';
+      missing.length === 0 ? 'Base completa' : missing.length <= 2 ? 'Bom começo' : 'Vale ajustar';
     const heading = document.createElement('h3');
     heading.textContent = title;
     const text = document.createElement('p');
@@ -31,7 +27,7 @@ export function init() {
       ? 'Comece por estes cuidados:'
       : 'Os seis cuidados foram marcados como completos. Mantenha uma rotina de revisão.';
     const list = document.createElement('ul');
-    missing.slice(0, 3).forEach((i) => {
+    missing.forEach((i) => {
       const item = document.createElement('li');
       item.textContent = suggestions[i];
       list.append(item);
@@ -53,7 +49,14 @@ export function init() {
     result.hidden = false;
     animateState(result, [{ opacity: 0.4 }, { opacity: 1 }]);
   });
+  const progress = form.querySelector('[role="progressbar"]');
   form.addEventListener('change', () => {
+    const answered = topics.filter((_, i) =>
+      form.querySelector(`input[name="q${i}"]:checked`),
+    ).length;
+    progress.setAttribute('aria-valuenow', String(answered));
+    progress.firstElementChild.style.transform = `scaleX(${answered / 6})`;
+    document.querySelector('#diagnostic-progress-label').textContent = `${answered} de 6 respostas`;
     result.hidden = true;
     result.replaceChildren();
   });

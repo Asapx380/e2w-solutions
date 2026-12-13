@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <script>
       document.documentElement.classList.add('js');
+      setTimeout(() => document.documentElement.classList.add('enhancement-fallback'), 3000);
     </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
@@ -152,9 +153,9 @@
       crossorigin
     />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
-    <link rel="stylesheet" href="assets/css/styles.css?v=3fcf208cab90" />
-    <link rel="stylesheet" href="assets/css/enhancements.css?v=7d32a9fb5e44" />
-    <script type="module" src="assets/js/main.js?v=9bb88df1f1f5" defer></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=b4d12f05b2f2" />
+    <link rel="stylesheet" href="assets/css/enhancements.css?v=e6952796763c" />
+    <script type="module" src="assets/js/main.js?v=537ebdc37169" defer></script>
   </head>
   <body>
     <div class="reading-progress" aria-hidden="true"></div>
@@ -208,6 +209,7 @@
     </header>
     <main id="conteudo">
       <section id="inicio" class="hero">
+        <div class="hero-atmosphere" aria-hidden="true"><span></span><i></i></div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <h1>Seu negócio <br />no Google. <br /><em>Bem apresentado.</em></h1>
@@ -239,6 +241,9 @@
                 ><span>Receber contatos</span>
               </li>
             </ul>
+            <button class="scene-toggle" type="button" hidden aria-pressed="false">
+              Pausar movimento do fundo
+            </button>
             <div class="hero-footnote">
               <span>Uma equipe próxima do seu negócio.</span><span>Atendimento on-line</span>
             </div>
@@ -261,7 +266,7 @@
                 <option value="loja">Lojas na minha região</option>
                 <option value="restaurante">Restaurantes na minha região</option>
                 <option value="servico">Serviços na minha região</option>
-                <option value="autonomo">Profissionais na minha região</option>
+                <option value="salao">Salões na minha região</option>
               </select>
             </div>
             <div class="map-window">
@@ -504,9 +509,9 @@
               <h3>Serviços locais</h3>
               <p>Sua atividade e a região em que atende.</p>
               <span class="segment-action">Ver no mapa <span aria-hidden="true">↗</span></span></a
-            ><a class="segment" href="#inicio" data-niche="autonomo"
+            ><a class="segment" href="#inicio" data-niche="salao"
               ><svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
-              <h3>Profissionais autônomos</h3>
+              <h3>Salões de beleza</h3>
               <p>Sua especialidade, com uma apresentação clara.</p>
               <span class="segment-action">Ver no mapa <span aria-hidden="true">↗</span></span></a
             >
@@ -838,6 +843,18 @@
               class="enhancement-only"
               aria-label="Autoavaliação do perfil"
             >
+              <div class="diagnostic-progress">
+                <p id="diagnostic-progress-label" role="status">0 de 6 respostas</p>
+                <div
+                  role="progressbar"
+                  aria-label="Progresso da autoavaliação"
+                  aria-valuemin="0"
+                  aria-valuemax="6"
+                  aria-valuenow="0"
+                >
+                  <span></span>
+                </div>
+              </div>
               <fieldset>
                 <legend>Os horários estão atualizados?</legend>
                 <label><input type="radio" name="q0" value="yes" required /> Sim</label
@@ -1025,7 +1042,15 @@
               </p>
             </div>
             <a class="quiet-link" id="guide-contact" href="#contato" data-service="Criação de site"
-              >Conversar sobre esse projeto</a
+              >Preparar meu projeto</a
+            >
+            <a
+              class="quiet-link"
+              id="guide-whatsapp"
+              href="https://wa.me/5519997153630?text=Ol%C3%A1%2C%20E2W!%20Quero%20conversar%20sobre%20Cria%C3%A7%C3%A3o%20de%20site."
+              target="_blank"
+              rel="noopener noreferrer"
+              >Ir direto ao WhatsApp</a
             >
           </div>
         </div>
@@ -1080,6 +1105,16 @@
             </li>
           </ol>
         </div>
+      </section>
+      <section
+        id="projeto-real"
+        class="section-space wrap"
+        hidden
+        aria-labelledby="projeto-real-title"
+      >
+        <h2 id="projeto-real-title"></h2>
+        <p data-project-summary></p>
+        <a class="quiet-link" data-project-link>Conhecer o projeto</a>
       </section>
       <section id="sobre" class="about">
         <div class="wrap about-layout">
@@ -1292,6 +1327,9 @@ Preencha seu nome e sua atividade para preparar a mensagem.</pre
         ><span>Equipe E2W · Atendimento on-line · <a href="privacidade.html">Privacidade</a></span>
       </div>
     </footer>
+    <a class="mobile-contact-bar" href="#contato"
+      >Vamos cuidar da sua presença digital <span aria-hidden="true">↗</span></a
+    >
     <a
       class="whatsapp-float"
       href="https://wa.me/5519997153630?text=Ol%C3%A1%2C%20E2W%20Solutions%21%20Gostaria%20de%20conversar%20sobre%20os%20servi%C3%A7os."

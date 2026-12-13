@@ -2,12 +2,13 @@
 document.documentElement.classList.add('js');
 const modules = {
   comparator: './modules/comparator.js?v=518dd153c7eb',
-  config: './modules/config.js?v=d295b58c4438',
-  contact: './modules/contact.js?v=34827cb5b97d',
-  diagnostic: './modules/diagnostic.js?v=606e254f9ff2',
+  config: './modules/config.js?v=337f8734c0bd',
+  contact: './modules/contact.js?v=565f2cbabc19',
+  diagnostic: './modules/diagnostic.js?v=eac0de92d0f3',
   faq: './modules/faq.js?v=59f0d1f41c7a',
-  guide: './modules/guide.js?v=2791eb8ac49c',
-  map: './modules/map.js?v=effe0ae3bafa',
+  guide: './modules/guide.js?v=469cef3f1a2b',
+  'hero-motion': './modules/hero-motion.js?v=72c9c8a85320',
+  map: './modules/map.js?v=bb439f93c464',
   motion: './modules/motion.js?v=fa8d9104817b',
   navigation: './modules/navigation.js?v=65978f297686',
   reveal: './modules/reveal.js?v=62b09fcaf8ca',

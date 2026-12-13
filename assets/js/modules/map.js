@@ -154,10 +154,10 @@ export function init() {
       category: 'Serviços locais · Sua região',
       services: 'Sua atividade e área de atendimento.',
     },
-    autonomo: {
-      business: 'Seu trabalho',
-      category: 'Profissional autônomo · Sua região',
-      services: 'Sua especialidade e como contratar.',
+    salao: {
+      business: 'Seu salão',
+      category: 'Salão de beleza · Sua região',
+      services: 'Seus cuidados, especialidades e como agendar.',
     },
     loja: {
       business: 'Sua loja',

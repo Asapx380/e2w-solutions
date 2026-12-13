@@ -651,3 +651,151 @@ h4,
   color: var(--ink);
   font-weight: 600;
 }
+/* The map remains the focal motion; this quiet light stays inside the hero. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-atmosphere span,
+.hero-atmosphere i {
+  position: absolute;
+  display: block;
+  width: 54%;
+  height: 80%;
+  right: -10%;
+  top: 0;
+  background: radial-gradient(ellipse, #d4b88833, transparent 68%);
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.hero-atmosphere i {
+  right: 16%;
+  top: 20%;
+  opacity: 0.6;
+  animation-delay: -8s;
+}
+.scene-running .hero-atmosphere span,
+.scene-running .hero-atmosphere i {
+  animation-play-state: running;
+}
+@keyframes ambient-drift {
+  from {
+    transform: translate(-2%, 1%) scale(0.96);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(3%, -3%) scale(1.05);
+    opacity: 1;
+  }
+}
+.scene-toggle {
+  padding: 8px 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.scene-toggle[hidden] {
+  display: inline-block;
+  visibility: hidden;
+}
+.diagnostic-progress {
+  margin-bottom: 24px;
+}
+.diagnostic-progress p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.diagnostic-progress [role='progressbar'] {
+  height: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.diagnostic-progress [role='progressbar'] span {
+  display: block;
+  height: 100%;
+  background: var(--metal-dark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms ease-out;
+}
+#guide-whatsapp {
+  margin-left: 20px;
+}
+.mobile-contact-bar {
+  display: none;
+}
+.enhancement-fallback:not(.navigation-ready) .header nav {
+  display: flex;
+}
+.enhancement-fallback .maps-experience:not(.map-ready) .map-business-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.enhancement-fallback .maps-experience:not(.map-ready) .map-play,
+.enhancement-fallback .maps-experience:not(.map-ready) .map-steps {
+  visibility: hidden;
+}
+.demo-navigation {
+  flex-wrap: wrap;
+}
+@media (max-width: 800px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-contact-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    min-height: 60px;
+    padding: 14px 22px calc(14px + env(safe-area-inset-bottom, 0px));
+    color: var(--paper);
+    background: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .whatsapp-float {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  #guide-whatsapp {
+    margin: 12px 0 0;
+    display: inline-flex;
+  }
+  .scene-toggle {
+    margin-top: 8px;
+  }
+  .enhancement-fallback:not(.navigation-ready) .header nav {
+    position: static;
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-atmosphere span,
+  .hero-atmosphere i {
+    animation: none;
+  }
+  .diagnostic-progress [role='progressbar'] span {
+    transition: none;
+  }
+}

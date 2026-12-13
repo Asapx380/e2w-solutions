@@ -1,3 +1,4 @@
+import { contact } from './config.js?v=337f8734c0bd';
 import { animateState } from './motion.js?v=fa8d9104817b';
 export function init() {
   const suggestions = {
@@ -29,6 +30,8 @@ export function init() {
       document.querySelector('#guide-title').textContent = suggestion.title;
       document.querySelector('#guide-description').textContent = suggestion.description;
       document.querySelector('#guide-contact').dataset.service = suggestion.service;
+      document.querySelector('#guide-whatsapp').href =
+        `https://wa.me/${contact.phone}?text=${encodeURIComponent('Olá, E2W! Quero conversar sobre ' + suggestion.service + '.')}`;
       animateState(
         document.querySelector('.guide-result'),
         [{ opacity: 0.4 }, { opacity: 1 }],
