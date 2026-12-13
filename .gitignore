@@ -18,3 +18,9 @@ E2W Solutions - Apresentacao e revisao.txt
 /.qa/
 
 /dist/
+
+/.tmp/
+/output/
+/test-results/
+/playwright-report/
+/.impeccable/review/

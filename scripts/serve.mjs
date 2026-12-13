@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { resolve, extname, sep } from 'node:path';
+import { resolve, extname, sep, relative } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -9,6 +9,8 @@ const types = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2',
+  '.webp': 'image/webp',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -22,8 +24,10 @@ http
       );
       if (
         !file.startsWith(root + sep) ||
-        file.split(sep).some((part) => part.startsWith('.')) ||
-        !['.html', '.js', '.css', '.svg', '.png', '.ttf', '.xml', '.txt'].includes(extname(file))
+        relative(root, file)
+          .split(sep)
+          .some((part) => part.startsWith('.')) ||
+        !Object.keys(types).includes(extname(file))
       ) {
         res.writeHead(403).end();
         return;

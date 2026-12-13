@@ -24,8 +24,9 @@ async function sources(dir) {
   return result;
 }
 const files = [
-  'index.html',
-  'privacidade.html',
+  ...(await readdir(root)).filter((name) => name.endsWith('.html')),
+  '.impeccable/design.json',
+  ...(await sources('docs')),
   'README.md',
   'PRODUCT.md',
   'DESIGN.md',
@@ -42,7 +43,7 @@ for (const file of files) {
       await access(resolve(root, dirname(file), path.split('?')[0]));
   }
 }
-for (const page of ['index.html', 'privacidade.html']) {
+for (const page of (await readdir(root)).filter((name) => name.endsWith('.html'))) {
   const html = await read(page);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, `IDs duplicados: ${page}`);
