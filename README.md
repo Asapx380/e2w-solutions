@@ -1,6 +1,5 @@
 # E2W Solutions
 
-Site institucional da E2W: criação de sites, diagnóstico e gestão do Perfil da Empresa no Google para negócios qualificados.
 
 **[Visitar o site](https://e2w-solutions.netlify.app/)**
 
