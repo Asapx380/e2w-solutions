@@ -55,6 +55,14 @@ for (const page of (await readdir(root)).filter((name) => name.endsWith('.html')
   }
 }
 const html = await read('index.html');
+assert(
+  !/<h[1-6]\b[^>]*data-demo-business/.test(html),
+  'O nome demonstrativo não é título de seção.',
+);
+assert(
+  html.includes('og:image:alt') && html.includes('twitter:card') && html.includes('og:locale'),
+  'Metadados de compartilhamento incompletos.',
+);
 const options = [...html.matchAll(/<option(?:\s[^>]*)?>([^<]+)<\/option>/g)].map((m) => m[1]);
 for (const [, service] of html.matchAll(/\bdata-service="([^"]+)"/g))
   assert(options.includes(service), `Serviço sem opção: ${service}`);
@@ -77,7 +85,8 @@ const image = new URL(html.match(/property="og:image"\s+content="([^"]+)"/)[1]);
 const png = await readFile(resolve(root, image.pathname.replace(/^\//, '')));
 assert.equal(png.readUInt32BE(16), 1200, 'OG deve ter 1200px.');
 assert.equal(png.readUInt32BE(20), 630, 'OG deve ter 630px.');
-for (const file of ['sitemap.xml', 'robots.txt']) await access(resolve(root, file));
+for (const file of ['sitemap.xml', 'robots.txt', '404.html', 'assets/images/apple-touch-icon.png'])
+  await access(resolve(root, file));
 console.log(
   'OK: sintaxe, nomes institucionais, recursos, âncoras, IDs, serviços, JSON-LD, FAQ e OG 1200×630.',
 );

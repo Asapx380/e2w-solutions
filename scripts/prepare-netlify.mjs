@@ -10,7 +10,14 @@ if (dirname(output) !== root || basename(output) !== 'dist') {
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 // Only the public website is deployed. Source docs, CRM and exports stay out.
-for (const file of ['index.html', 'privacidade.html', 'robots.txt', 'sitemap.xml', 'assets']) {
+for (const file of [
+  'index.html',
+  'privacidade.html',
+  '404.html',
+  'robots.txt',
+  'sitemap.xml',
+  'assets',
+]) {
   await cp(resolve(root, file), resolve(output, file), { recursive: true });
 }
 console.log('Site estático preparado em dist/ para o Netlify.');

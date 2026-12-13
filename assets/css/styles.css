@@ -1758,7 +1758,7 @@ textarea {
   min-width: 0;
   flex: 1;
 }
-.map-panel-heading h2 {
+.map-panel-heading .map-business-name {
   font-size: 19px;
   line-height: 1.25;
   letter-spacing: -0.5px;
@@ -2121,7 +2121,7 @@ textarea {
     right: 10px;
     bottom: 10px;
   }
-  .map-panel-heading h2 {
+  .map-panel-heading .map-business-name {
     font-size: 18px;
   }
   .map-profile-content dd {

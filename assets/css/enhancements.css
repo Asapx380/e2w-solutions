@@ -606,7 +606,7 @@ h4,
   .map-profile-content dd {
     font-size: 12px;
   }
-  .map-panel-heading h2 {
+  .map-panel-heading .map-business-name {
     font-size: 18px;
   }
   .map-avatar {
@@ -642,4 +642,12 @@ h4,
   .route-reveal {
     transform: scaleX(1);
   }
+}
+
+/* The business name is part of a demonstration, not a section heading. */
+.map-panel-heading .map-business-name {
+  display: block;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
 }
